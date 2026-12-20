@@ -1,12 +1,15 @@
 # Quickstart
 
+!!! note "Using AV Lite?"
+    Follow [Your first AV Lite repository](https://leon1706-lol.github.io/Aether-Vault/docs/lite/first-repository/); every step there works without a server.
+
 Install, commit a model file, see what changed, and push to a registry. Every `av` command below is checked
 against the live CLI by `tests/test_docs_commands.py`.
 
 ## 1. Install (2 minutes)
 
 ```bash
-pip install aether-vault
+pip install aether-vault        # AV Main; this path uses a registry
 av --version
 ```
 
@@ -74,6 +77,6 @@ is back.
 
 ## Where next
 
-- [Your first repo](https://aether-vault.app/docs/getting-started/first-repo/): runs, policy gates, promotion and handoff.
+- [Your first repo](https://leon1706-lol.github.io/Aether-Vault/docs/getting-started/first-repo/): runs, policy gates, promotion and handoff.
 - [For agents](Agents-and-SDK): the same loop through `av_sdk` and the JSON envelopes.
-- [Low-memory mode](https://aether-vault.app/docs/getting-started/low-memory/) if the machine is small.
+- [Low-memory mode](https://leon1706-lol.github.io/Aether-Vault/docs/getting-started/low-memory/) if the machine is small.

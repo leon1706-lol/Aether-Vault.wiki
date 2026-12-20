@@ -45,8 +45,8 @@ Every commit, from the CLI, the SDK, `watch` or a plugin, goes through one funct
 One image, `aether-vault-engine`, runs the API (`AV_ENGINE_ROLE=server`), the web UI (`webui`) or both (`all`).
 PostgreSQL holds commits, refs, runs, audit and identity with row-level security per tenant; Redis holds the Bloom
 filter, SSO replay protection and the token-revocation channel that makes a revocation reach every replica at once;
-objects are content-addressed files. See [Concepts](https://aether-vault.app/docs/guide/concepts/) for the data model and
-[Remotes and sync](https://aether-vault.app/docs/guide/remotes-and-sync/) for the push and fetch protocol.
+objects are content-addressed files. See [Concepts](https://leon1706-lol.github.io/Aether-Vault/docs/guide/concepts/) for the data model and
+[Remotes and sync](https://leon1706-lol.github.io/Aether-Vault/docs/guide/remotes-and-sync/) for the push and fetch protocol.
 
 
 ## See it on your machine

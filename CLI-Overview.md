@@ -6,7 +6,155 @@
 
 Every command and subcommand, generated from the live command tree. Prefix any agent-facing command with `--output json` for the stable JSON envelope.
 
+## `av account`
+
+Edition: AV Lite
+
+```text
+Usage: av account [OPTIONS] COMMAND [ARGS]...
+
+  Accounts on this computer.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add             Sign in to a server and remember the account.
+  create          A private account that lives only on this computer (no server, no email).
+  list            Show every account and which one is active.
+  lock            Block online access until the PIN is entered.
+  pin             Set or change the four-digit PIN (AV_PIN, and AV_OLD_PIN when changing).
+  remove          Sign out and forget an account.
+  stay-signed-in  "on": stay signed in on this computer.
+  unlock          Unlock with the PIN (AV_PIN or a prompt).
+  use             Make NAME the active account.
+```
+
+### `av account add`
+
+Edition: AV Lite
+
+```text
+Usage: av account add [OPTIONS] [NAME]
+
+  Sign in to a server and remember the account.
+
+Options:
+  --url TEXT    The server to sign in to.  [required]
+  --login TEXT  Email or name; with it the password is asked here instead of in the browser.
+  --token       Store a registry access token (AV_TOKEN or a prompt) instead of signing in.
+  --no-browser  Print the sign-in page instead of opening it.
+  --help        Show this message and exit.
+```
+
+### `av account create`
+
+Edition: AV Lite
+
+```text
+Usage: av account create [OPTIONS] NAME
+
+  A private account that lives only on this computer (no server, no email).
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account list`
+
+Edition: AV Lite
+
+```text
+Usage: av account list [OPTIONS]
+
+  Show every account and which one is active.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account lock`
+
+Edition: AV Lite
+
+```text
+Usage: av account lock [OPTIONS] [NAME]
+
+  Block online access until the PIN is entered. Commits keep saving locally.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account pin`
+
+Edition: AV Lite
+
+```text
+Usage: av account pin [OPTIONS] [NAME]
+
+  Set or change the four-digit PIN (AV_PIN, and AV_OLD_PIN when changing).
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account remove`
+
+Edition: AV Lite
+
+```text
+Usage: av account remove [OPTIONS] NAME
+
+  Sign out and forget an account. Local repositories are not touched.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account stay-signed-in`
+
+Edition: AV Lite
+
+```text
+Usage: av account stay-signed-in [OPTIONS] {on|off} [NAME]
+
+  "on": stay signed in on this computer. "off": always ask for the PIN. Needs a PIN.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account unlock`
+
+Edition: AV Lite
+
+```text
+Usage: av account unlock [OPTIONS] [NAME]
+
+  Unlock with the PIN (AV_PIN or a prompt). With "always ask" this lasts 15 minutes.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av account use`
+
+Edition: AV Lite
+
+```text
+Usage: av account use [OPTIONS] NAME
+
+  Make NAME the active account.
+
+Options:
+  --here  Use this account for this repository only.
+  --help  Show this message and exit.
+```
+
 ## `av add`
+
+Edition: AV Lite
 
 ```text
 Usage: av add [OPTIONS] [PATHS]...
@@ -21,6 +169,8 @@ Options:
 ```
 
 ## `av add-user`
+
+Edition: AV Main
 
 ```text
 Usage: av add-user [OPTIONS] NAME [TOKEN]
@@ -41,6 +191,8 @@ Options:
 
 ## `av admin`
 
+Edition: AV Main
+
 ```text
 Usage: av admin [OPTIONS] COMMAND [ARGS]...
 
@@ -55,6 +207,8 @@ Commands:
 ```
 
 ### `av admin backup`
+
+Edition: AV Main
 
 ```text
 Usage: av admin backup [OPTIONS] COMMAND [ARGS]...
@@ -71,6 +225,8 @@ Commands:
 ```
 
 #### `av admin backup create`
+
+Edition: AV Main
 
 ```text
 Usage: av admin backup create [OPTIONS] OUTPUT_DIR
@@ -95,6 +251,8 @@ Options:
 
 #### `av admin backup restore`
 
+Edition: AV Main
+
 ```text
 Usage: av admin backup restore [OPTIONS] BACKUP_DIR
 
@@ -118,6 +276,8 @@ Options:
 
 #### `av admin backup verify`
 
+Edition: AV Main
+
 ```text
 Usage: av admin backup verify [OPTIONS] BACKUP_DIR
 
@@ -128,6 +288,8 @@ Options:
 ```
 
 ## `av aero`
+
+Edition: AV Main
 
 ```text
 Usage: av aero [OPTIONS] COMMAND [ARGS]...
@@ -145,6 +307,8 @@ Commands:
 
 ### `av aero isa`
 
+Edition: AV Main
+
 ```text
 Usage: av aero isa [OPTIONS] ALTITUDE
 
@@ -158,6 +322,8 @@ Options:
 ```
 
 ### `av aero nondim`
+
+Edition: AV Main
 
 ```text
 Usage: av aero nondim [OPTIONS]
@@ -182,6 +348,8 @@ Options:
 
 ### `av aero sim`
 
+Edition: AV Main
+
 ```text
 Usage: av aero sim [OPTIONS] CASE
 
@@ -197,7 +365,107 @@ Options:
   --help                          Show this message and exit.
 ```
 
+## `av alerts`
+
+Edition: AV Main
+
+```text
+Usage: av alerts [OPTIONS] COMMAND [ARGS]...
+
+  Alerts by email, Slack or Teams.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add     Add a rule.
+  list    Every rule of this workspace.
+  remove  Delete a rule.
+  test    Send a test message through a rule.
+```
+
+### `av alerts add`
+
+Edition: AV Main
+
+```text
+Usage: av alerts add [OPTIONS] {failed_run|metric_change|budget|storage|weekly_report}
+
+  Add a rule. A Slack or Teams address is a secret: better pass it in AV_ALERT_URL than on the
+  command line.
+
+Options:
+  --channel [email|slack|teams]  [required]
+  --target TEXT                  Email address, or AV_ALERT_URL / a prompt for a webhook address.
+  --metric TEXT                  metric_change: which metric.
+  --percent FLOAT                metric_change: smallest change; storage: how full.
+  --direction [up|down|any]      metric_change only.
+  --all-projects                 Not only this project.
+  --help                         Show this message and exit.
+```
+
+### `av alerts list`
+
+Edition: AV Main
+
+```text
+Usage: av alerts list [OPTIONS]
+
+  Every rule of this workspace.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av alerts remove`
+
+Edition: AV Main
+
+```text
+Usage: av alerts remove [OPTIONS] ALERT_ID
+
+  Delete a rule.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av alerts test`
+
+Edition: AV Main
+
+```text
+Usage: av alerts test [OPTIONS] ALERT_ID
+
+  Send a test message through a rule.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `av ask`
+
+Edition: AV Main
+
+```text
+Usage: av ask [OPTIONS] [QUESTION]
+
+  Ask about your history: "av ask 'why did val_loss jump?'". Off until set up. Never sends files.
+
+Options:
+  --setup [claude|local]  Turn it on and pick the model.
+  --model TEXT            With --setup: the model name.
+  --url TEXT              With --setup local: the model server, e.g. http://localhost:11434/v1.
+  --off                   Turn it off again.
+  --show                  Print exactly what would be sent and send nothing.
+  -y, --yes               Send without asking first.
+  --limit INTEGER RANGE   Newest commits to include.  [default: 200; 1<=x<=5000]
+  --help                  Show this message and exit.
+```
+
 ## `av audit`
+
+Edition: AV Main
 
 ```text
 Usage: av audit [OPTIONS] COMMAND [ARGS]...
@@ -217,6 +485,8 @@ Commands:
 
 ### `av audit anchor`
 
+Edition: AV Main
+
 ```text
 Usage: av audit anchor [OPTIONS] ANCHORS_PATH
 
@@ -229,6 +499,8 @@ Options:
 ```
 
 ### `av audit export`
+
+Edition: AV Main
 
 ```text
 Usage: av audit export [OPTIONS]
@@ -250,6 +522,8 @@ Options:
 ```
 
 ### `av audit list`
+
+Edition: AV Main
 
 ```text
 Usage: av audit list [OPTIONS]
@@ -275,6 +549,8 @@ Options:
 
 ### `av audit prune`
 
+Edition: AV Main
+
 ```text
 Usage: av audit prune [OPTIONS]
 
@@ -289,6 +565,8 @@ Options:
 ```
 
 ### `av audit verify`
+
+Edition: AV Main
 
 ```text
 Usage: av audit verify [OPTIONS]
@@ -317,6 +595,8 @@ Options:
 
 ## `av auth`
 
+Edition: AV Lite (needs AV Main: add-user, list-users, remove-user, rotate)
+
 ```text
 Usage: av auth [OPTIONS] COMMAND [ARGS]...
 
@@ -341,6 +621,8 @@ Commands:
 
 ### `av auth add-user`
 
+Edition: AV Main
+
 ```text
 Usage: av auth add-user [OPTIONS] NAME [TOKEN]
 
@@ -360,6 +642,8 @@ Options:
 
 ### `av auth clear`
 
+Edition: AV Lite
+
 ```text
 Usage: av auth clear [OPTIONS]
 
@@ -370,6 +654,8 @@ Options:
 ```
 
 ### `av auth doctor`
+
+Edition: AV Lite
 
 ```text
 Usage: av auth doctor [OPTIONS]
@@ -384,6 +670,8 @@ Options:
 
 ### `av auth list-users`
 
+Edition: AV Main
+
 ```text
 Usage: av auth list-users [OPTIONS]
 
@@ -394,6 +682,8 @@ Options:
 ```
 
 ### `av auth remove-user`
+
+Edition: AV Main
 
 ```text
 Usage: av auth remove-user [OPTIONS] NAME
@@ -406,6 +696,8 @@ Options:
 
 ### `av auth rotate`
 
+Edition: AV Main
+
 ```text
 Usage: av auth rotate [OPTIONS]
 
@@ -417,6 +709,8 @@ Options:
 ```
 
 ### `av auth set-token`
+
+Edition: AV Lite
 
 ```text
 Usage: av auth set-token [OPTIONS] [TOKEN]
@@ -431,6 +725,8 @@ Options:
 
 ### `av auth status`
 
+Edition: AV Lite
+
 ```text
 Usage: av auth status [OPTIONS]
 
@@ -440,7 +736,111 @@ Options:
   --help  Show this message and exit.
 ```
 
+## `av backend`
+
+Edition: AV Main
+
+```text
+Usage: av backend [OPTIONS] COMMAND [ARGS]...
+
+  Control the local registry backend (the Docker stack) and the desktop app's auto-start.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  autostart  Turn the desktop app's automatic backend start on or off (shared with its Backend...
+  logs       The last log lines of the backend or one service.
+  restart    Stop and start the backend or one service.
+  start      Start the backend, or one service of it.
+  status     Show whether the backend answers, whether Docker is usable and which services run.
+  stop       Stop the backend or one service (containers and data are kept).
+```
+
+### `av backend autostart`
+
+Edition: AV Main
+
+```text
+Usage: av backend autostart [OPTIONS] [on|off|status]
+
+  Turn the desktop app's automatic backend start on or off (shared with its Backend menu).
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av backend logs`
+
+Edition: AV Main
+
+```text
+Usage: av backend logs [OPTIONS] [postgres|redis|engine|all]
+
+  The last log lines of the backend or one service.
+
+Options:
+  --tail INTEGER RANGE  [default: 100; 1<=x<=10000]
+  --help                Show this message and exit.
+```
+
+### `av backend restart`
+
+Edition: AV Main
+
+```text
+Usage: av backend restart [OPTIONS] [postgres|redis|engine|all]
+
+  Stop and start the backend or one service.
+
+Options:
+  --force  Restart the database or cache although the engine runs.
+  --help   Show this message and exit.
+```
+
+### `av backend start`
+
+Edition: AV Main
+
+```text
+Usage: av backend start [OPTIONS] [postgres|redis|engine|all]
+
+  Start the backend, or one service of it.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av backend status`
+
+Edition: AV Main
+
+```text
+Usage: av backend status [OPTIONS] [postgres|redis|engine|all]
+
+  Show whether the backend answers, whether Docker is usable and which services run.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av backend stop`
+
+Edition: AV Main
+
+```text
+Usage: av backend stop [OPTIONS] [postgres|redis|engine|all]
+
+  Stop the backend or one service (containers and data are kept).
+
+Options:
+  --force  Stop the database or cache although the engine runs.
+  --help   Show this message and exit.
+```
+
 ## `av benchmark`
+
+Edition: AV Main
 
 ```text
 Usage: av benchmark [OPTIONS]
@@ -478,10 +878,183 @@ Options:
   --min-free-mb INTEGER  With --lowmem: free RAM required before a benchmark starts (a benchmark
                          that never gets it is reported as failed, never skipped silently).
                          [default: 400]
+  --lite                 Measure AV Lite's absolute budgets (benchmarks/lite_budgets.json) instead
+                         of the comparison: footprint, start-up, status, memory, add/commit and
+                         restore. Uses --repeat and --save-json.
+  --check                With --lite: exit 1 when a budget is exceeded. Budgets hold on the machine
+                         named in the file.
+  --record-only          With --lite: only report the numbers (CI, other machines).
+  --venv DIRECTORY       With --lite: reuse this AV Lite virtualenv instead of installing one.
   --help                 Show this message and exit.
 ```
 
+## `av billing`
+
+Edition: AV Lite (needs AV Main: program, referral, service, users)
+
+```text
+Usage: av billing [OPTIONS] COMMAND [ARGS]...
+
+  Subscription, users and storage limit.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  cancel         End the subscription with the paid month.
+  portal         Invoices and payment method at the provider.
+  program        Apply for the academic (50% off Team) or startup (50% off Enterprise) discount.
+  referral       Your code: a friend's first paid month earns you both one free month.
+  service        Ask for a migration, onboarding or workshop; it is invoiced separately.
+  status         Plan, users, storage and the monthly price.
+  storage-limit  Agree to pay for extra storage up to AMOUNT euros a month, or `off`.
+  upgrade        Buy PLAN, or move an existing subscription to it.
+  users          Pay for COUNT users.
+```
+
+### `av billing cancel`
+
+Edition: AV Lite
+
+```text
+Usage: av billing cancel [OPTIONS]
+
+  End the subscription with the paid month.
+
+Options:
+  --yes           Do not ask.
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing portal`
+
+Edition: AV Lite
+
+```text
+Usage: av billing portal [OPTIONS]
+
+  Invoices and payment method at the provider.
+
+Options:
+  --no-browser
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing program`
+
+Edition: AV Main
+
+```text
+Usage: av billing program [OPTIONS] {academic|startup}
+
+  Apply for the academic (50% off Team) or startup (50% off Enterprise) discount.
+
+Options:
+  --note TEXT     What we should know: university, company, team size.
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing referral`
+
+Edition: AV Main
+
+```text
+Usage: av billing referral [OPTIONS]
+
+  Your code: a friend's first paid month earns you both one free month.
+
+Options:
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing service`
+
+Edition: AV Main
+
+```text
+Usage: av billing service [OPTIONS] {migration|onboarding|workshop}
+
+  Ask for a migration, onboarding or workshop; it is invoiced separately.
+
+Options:
+  --note TEXT     What you need and when.
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing status`
+
+Edition: AV Lite
+
+```text
+Usage: av billing status [OPTIONS]
+
+  Plan, users, storage and the monthly price.
+
+Options:
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing storage-limit`
+
+Edition: AV Lite
+
+```text
+Usage: av billing storage-limit [OPTIONS] AMOUNT
+
+  Agree to pay for extra storage up to AMOUNT euros a month, or `off`.
+
+Options:
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av billing upgrade`
+
+Edition: AV Lite
+
+```text
+Usage: av billing upgrade [OPTIONS] {pro|team|enterprise}
+
+  Buy PLAN, or move an existing subscription to it.
+
+Options:
+  --users INTEGER      How many users to pay for.
+  --country XX         Two-letter country code (needed to buy).
+  --company TEXT       Buying for a company: its name.
+  --vat-id TEXT        The company's VAT id.
+  --private            Buying as a private person.
+  --accept-withdrawal  Private: start at once and accept the withdrawal notice.
+  --referral TEXT      A friend's referral code (first purchase only).
+  --no-browser         Print the payment page instead of opening it.
+  --account TEXT       The account (default: the active one).
+  --help               Show this message and exit.
+```
+
+### `av billing users`
+
+Edition: AV Main
+
+```text
+Usage: av billing users [OPTIONS] COUNT
+
+  Pay for COUNT users.
+
+Options:
+  --max-users INTEGER  Enterprise: how far automatic provisioning may add users.
+  --yes                Accept the additional monthly cost.
+  --account TEXT       The account (default: the active one).
+  --help               Show this message and exit.
+```
+
 ## `av blackboard`
+
+Edition: AV Main
 
 ```text
 Usage: av blackboard [OPTIONS] COMMAND [ARGS]...
@@ -499,6 +1072,8 @@ Commands:
 
 ### `av blackboard list`
 
+Edition: AV Main
+
 ```text
 Usage: av blackboard list [OPTIONS]
 
@@ -510,6 +1085,8 @@ Options:
 
 ### `av blackboard post`
 
+Edition: AV Main
+
 ```text
 Usage: av blackboard post [OPTIONS] CLAIM
 
@@ -520,6 +1097,8 @@ Options:
 
 ### `av blackboard resolve`
 
+Edition: AV Main
+
 ```text
 Usage: av blackboard resolve [OPTIONS] ENTRY_ID
 
@@ -529,16 +1108,23 @@ Options:
 
 ## `av branch`
 
-```text
-Usage: av branch [OPTIONS] [NAME]
+Edition: AV Lite
 
-  List existing branches, or create a new one.
+```text
+Usage: av branch [OPTIONS] [NAME] [TARGET]
+
+  List branches, create one, `-d NAME` to delete one, or `delete NAME --remote`.
 
 Options:
-  --help  Show this message and exit.
+  --remote      With `delete NAME`: move the branch on the registry to the trash.
+  -d, --delete  Delete the local branch NAME (its commits stay).
+  --force       With --delete: also when the current branch doesn't have its commits.
+  --help        Show this message and exit.
 ```
 
 ## `av budget`
+
+Edition: AV Main
 
 ```text
 Usage: av budget [OPTIONS] COMMAND [ARGS]...
@@ -557,6 +1143,8 @@ Commands:
 
 ### `av budget attach`
 
+Edition: AV Main
+
 ```text
 Usage: av budget attach [OPTIONS] BUDGET_ID
 
@@ -566,6 +1154,8 @@ Options:
 ```
 
 ### `av budget consume`
+
+Edition: AV Main
 
 ```text
 Usage: av budget consume [OPTIONS] BUDGET_ID
@@ -585,6 +1175,8 @@ Options:
 
 ### `av budget set`
 
+Edition: AV Main
+
 ```text
 Usage: av budget set [OPTIONS] SCOPE_REF
 
@@ -600,6 +1192,8 @@ Options:
 
 ### `av budget show`
 
+Edition: AV Main
+
 ```text
 Usage: av budget show [OPTIONS] BUDGET_ID
 
@@ -608,6 +1202,8 @@ Options:
 ```
 
 ## `av canary`
+
+Edition: AV Main
 
 ```text
 Usage: av canary [OPTIONS] COMMAND [ARGS]...
@@ -626,6 +1222,8 @@ Commands:
 
 ### `av canary list`
 
+Edition: AV Main
+
 ```text
 Usage: av canary list [OPTIONS]
 
@@ -637,6 +1235,8 @@ Options:
 
 ### `av canary register`
 
+Edition: AV Main
+
 ```text
 Usage: av canary register [OPTIONS] NAME FILE
 
@@ -647,6 +1247,8 @@ Options:
 ```
 
 ### `av canary run`
+
+Edition: AV Main
 
 ```text
 Usage: av canary run [OPTIONS] NAME
@@ -660,6 +1262,8 @@ Options:
 
 ### `av canary status`
 
+Edition: AV Main
+
 ```text
 Usage: av canary status [OPTIONS]
 
@@ -671,7 +1275,24 @@ Options:
   --help           Show this message and exit.
 ```
 
+## `av capabilities`
+
+Edition: AV Lite
+
+```text
+Usage: av capabilities [OPTIONS]
+
+  Show what can be used here, in four layers: installed software, repository, remote server and
+  account. Installing AV Main does not by itself give an account permission to use every hosted
+  service.
+
+Options:
+  --help  Show this message and exit.
+```
+
 ## `av card`
+
+Edition: AV Main
 
 ```text
 Usage: av card [OPTIONS] COMMAND [ARGS]...
@@ -687,6 +1308,8 @@ Commands:
 ```
 
 ### `av card data`
+
+Edition: AV Main
 
 ```text
 Usage: av card data [OPTIONS] [REF]
@@ -704,6 +1327,8 @@ Options:
 
 ### `av card model`
 
+Edition: AV Main
+
 ```text
 Usage: av card model [OPTIONS] [REF]
 
@@ -720,17 +1345,24 @@ Options:
 
 ## `av checkout`
 
+Edition: AV Lite
+
 ```text
-Usage: av checkout [OPTIONS] TARGET
+Usage: av checkout [OPTIONS] [TARGET]
 
   Checkout a branch or a specific commit hash.
 
 Options:
-  -f, --force  Discard uncommitted local changes instead of aborting.
-  --help       Show this message and exit.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  -b NAME                     Create branch NAME (at TARGET, if given) and switch to it.
+  -f, --force                 Discard uncommitted local changes instead of aborting.
+  --help                      Show this message and exit.
 ```
 
 ## `av clone`
+
+Edition: AV Lite
 
 ```text
 Usage: av clone [OPTIONS] PROJECT [DIRECTORY]
@@ -740,14 +1372,165 @@ Usage: av clone [OPTIONS] PROJECT [DIRECTORY]
   project's identity, so pushes from either copy land in the same project.
 
 Options:
-  --remote-url URL  Registry to clone from (default: $AV_REMOTE_URL, else http://localhost:8000).
-  --token TEXT      Access token for a Protected registry.
-  --remote NAME     Name to record the source registry under (default: origin; always the repo's
-                    remote_url too).
-  --help            Show this message and exit.
+  --remote-url URL            Registry to clone from (default: $AV_REMOTE_URL, else
+                              http://localhost:8000).
+  --token TEXT                Access token for a Protected registry.
+  --remote NAME               Name to record the source registry under (default: origin; always the
+                              repo's remote_url too).
+  --compress / --no-compress  Turn object compression on or off for the cloned repository (default:
+                              off).
+  --help                      Show this message and exit.
+```
+
+## `av cloud`
+
+Edition: AV Lite
+
+```text
+Usage: av cloud [OPTIONS] COMMAND [ARGS]...
+
+  Cloud sync for this repository.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  off     Stop uploading.
+  on      Keep a copy of this repository's commits in the cloud.
+  status  Whether sync is on and what still waits for upload.
+  sync    Upload everything the cloud does not have yet.
+```
+
+### `av cloud off`
+
+Edition: AV Lite
+
+```text
+Usage: av cloud off [OPTIONS]
+
+  Stop uploading. The copy in the cloud stays.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av cloud on`
+
+Edition: AV Lite
+
+```text
+Usage: av cloud on [OPTIONS]
+
+  Keep a copy of this repository's commits in the cloud.
+
+Options:
+  --account TEXT  The cloud account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av cloud status`
+
+Edition: AV Lite
+
+```text
+Usage: av cloud status [OPTIONS]
+
+  Whether sync is on and what still waits for upload.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av cloud sync`
+
+Edition: AV Lite
+
+```text
+Usage: av cloud sync [OPTIONS]
+
+  Upload everything the cloud does not have yet.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `av comment`
+
+Edition: AV Main
+
+```text
+Usage: av comment [OPTIONS] COMMAND [ARGS]...
+
+  Comments on commits, runs and promotions.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  add      Say something about TARGET (a commit hash, run id or promotion event id).
+  feed     What happened in this project lately.
+  list     Open comments, of TARGET or of this project.
+  resolve  Mark a comment as dealt with.
+```
+
+### `av comment add`
+
+Edition: AV Main
+
+```text
+Usage: av comment add [OPTIONS] TARGET BODY
+
+  Say something about TARGET (a commit hash, run id or promotion event id). @name mentions a user.
+
+Options:
+  --kind [commit|run|promotion]  [default: commit]
+  --help                         Show this message and exit.
+```
+
+### `av comment feed`
+
+Edition: AV Main
+
+```text
+Usage: av comment feed [OPTIONS]
+
+  What happened in this project lately.
+
+Options:
+  --limit INTEGER RANGE  [default: 20; 1<=x<=500]
+  --help                 Show this message and exit.
+```
+
+### `av comment list`
+
+Edition: AV Main
+
+```text
+Usage: av comment list [OPTIONS] [TARGET]
+
+  Open comments, of TARGET or of this project.
+
+Options:
+  --resolved  Include resolved comments.
+  --help      Show this message and exit.
+```
+
+### `av comment resolve`
+
+Edition: AV Main
+
+```text
+Usage: av comment resolve [OPTIONS] COMMENT_ID
+
+  Mark a comment as dealt with.
+
+Options:
+  --help  Show this message and exit.
 ```
 
 ## `av commit`
+
+Edition: AV Lite
 
 ```text
 Usage: av commit [OPTIONS]
@@ -755,16 +1538,22 @@ Usage: av commit [OPTIONS]
   Record staged changes to the repository with optional tags and metrics.
 
 Options:
-  -m, --message TEXT       Commit message.  [required]
-  --tag TEXT               Free-form tag label (repeatable).
-  --metric TEXT            Metric in key=value format (repeatable). E.g. --metric sharpe=2.45
-  --no-upload              Skip the registry entirely: persist locally and queue for `av push`.
-  --metric-sharpe FLOAT    Sharpe ratio (legacy shorthand).
-  --metric-drawdown FLOAT  Max drawdown (legacy shorthand).
-  --help                   Show this message and exit.
+  -m, --message TEXT          Commit message.  [required]
+  -a, --all                   Stage every changed or deleted tracked file first (new files still
+                              need `av add`).
+  --tag TEXT                  Free-form tag label (repeatable).
+  --metric TEXT               Metric in key=value format (repeatable). E.g. --metric sharpe=2.45
+  --no-upload                 Skip the registry entirely: persist locally and queue for `av push`.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  --metric-sharpe FLOAT       Sharpe ratio (legacy shorthand).
+  --metric-drawdown FLOAT     Max drawdown (legacy shorthand).
+  --help                      Show this message and exit.
 ```
 
 ## `av compare`
+
+Edition: AV Main
 
 ```text
 Usage: av compare [OPTIONS] COMMAND [ARGS]...
@@ -781,6 +1570,8 @@ Commands:
 
 ### `av compare commits`
 
+Edition: AV Main
+
 ```text
 Usage: av compare commits [OPTIONS] REFS...
 
@@ -794,6 +1585,8 @@ Options:
 ```
 
 ### `av compare runs`
+
+Edition: AV Main
 
 ```text
 Usage: av compare runs [OPTIONS] RUN_IDS...
@@ -809,6 +1602,8 @@ Options:
 
 ## `av completion`
 
+Edition: AV Lite
+
 ```text
 Usage: av completion [OPTIONS] {bash|zsh|fish|powershell}
 
@@ -818,23 +1613,77 @@ Options:
   --help  Show this message and exit.
 ```
 
+## `av compliance`
+
+Edition: AV Main
+
+```text
+Usage: av compliance [OPTIONS] COMMAND [ARGS]...
+
+  Evidence for auditors (Enterprise). Evidence, not a certification.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  export  Download the signed pack: audit trail, lineage, approvals, access list and a summary.
+  verify  Check a pack without any server.
+```
+
+### `av compliance export`
+
+Edition: AV Main
+
+```text
+Usage: av compliance export [OPTIONS]
+
+  Download the signed pack: audit trail, lineage, approvals, access list and a summary.
+
+Options:
+  -o, --out FILE  [default: av-evidence.zip]
+  --help          Show this message and exit.
+```
+
+### `av compliance verify`
+
+Edition: AV Main
+
+```text
+Usage: av compliance verify [OPTIONS] PACK
+
+  Check a pack without any server.
+
+Options:
+  --public-key TEXT  The key you expect, from the registry's /api/admin/audit/public-key.
+  --help             Show this message and exit.
+```
+
 ## `av config`
+
+Edition: AV Lite
 
 ```text
 Usage: av config [OPTIONS] [VALUE]
 
-  Set the LFS threshold in MB, the remote registry URL, and/or the project name.
+  Set the LFS threshold in MB, the remote registry URL, the project name and/or object compression.
 
   Run with no arguments to print the current configuration.
 
 Options:
-  --remote-url TEXT  Set the remote registry URL for this repo.
-  --name TEXT        Rename this repo's project (display name only — does not change its
-                     project_id).
-  --help             Show this message and exit.
+  --remote-url TEXT       Set the remote registry URL for this repo.
+  --name TEXT             Rename this repo's project (display name only — does not change its
+                          project_id).
+  --compression [on|off]  Compress large objects in this repo's local store on commit and fetch
+                          (default: off). Existing objects are converted with `av gc --compress` /
+                          `--decompress`.
+  --author TEXT           Name recorded as the author of commits in this repo (AV_AUTHOR overrides
+                          it; default: anonymous).
+  --help                  Show this message and exit.
 ```
 
 ## `av context`
+
+Edition: AV Main
 
 ```text
 Usage: av context [OPTIONS] COMMAND [ARGS]...
@@ -855,6 +1704,8 @@ Commands:
 
 ### `av context diff`
 
+Edition: AV Main
+
 ```text
 Usage: av context diff [OPTIONS]
 
@@ -867,6 +1718,8 @@ Options:
 ```
 
 ### `av context export`
+
+Edition: AV Main
 
 ```text
 Usage: av context export [OPTIONS]
@@ -881,6 +1734,8 @@ Options:
 
 ### `av context note`
 
+Edition: AV Main
+
 ```text
 Usage: av context note [OPTIONS] NOTE
 
@@ -892,6 +1747,8 @@ Options:
 ```
 
 ### `av context search`
+
+Edition: AV Main
 
 ```text
 Usage: av context search [OPTIONS] QUERY
@@ -908,6 +1765,8 @@ Options:
 
 ### `av context show`
 
+Edition: AV Main
+
 ```text
 Usage: av context show [OPTIONS]
 
@@ -919,6 +1778,8 @@ Options:
 
 ### `av context validate`
 
+Edition: AV Main
+
 ```text
 Usage: av context validate [OPTIONS]
 
@@ -929,6 +1790,8 @@ Options:
 ```
 
 ## `av critique`
+
+Edition: AV Main
 
 ```text
 Usage: av critique [OPTIONS] COMMAND [ARGS]...
@@ -947,6 +1810,8 @@ Commands:
 
 ### `av critique add`
 
+Edition: AV Main
+
 ```text
 Usage: av critique add [OPTIONS] TARGET_ID OBJECTION
 
@@ -957,6 +1822,8 @@ Options:
 ```
 
 ### `av critique list`
+
+Edition: AV Main
 
 ```text
 Usage: av critique list [OPTIONS]
@@ -970,6 +1837,8 @@ Options:
 
 ### `av critique resolve`
 
+Edition: AV Main
+
 ```text
 Usage: av critique resolve [OPTIONS] CRITIQUE_ID
 
@@ -979,6 +1848,8 @@ Options:
 ```
 
 ### `av critique waive`
+
+Edition: AV Main
 
 ```text
 Usage: av critique waive [OPTIONS] CRITIQUE_ID
@@ -992,6 +1863,8 @@ Options:
 ```
 
 ## `av daemon`
+
+Edition: AV Lite
 
 ```text
 Usage: av daemon [OPTIONS] COMMAND [ARGS]...
@@ -1016,6 +1889,8 @@ Commands:
 
 ### `av daemon restart`
 
+Edition: AV Lite
+
 ```text
 Usage: av daemon restart [OPTIONS]
 
@@ -1026,6 +1901,8 @@ Options:
 ```
 
 ### `av daemon start`
+
+Edition: AV Lite
 
 ```text
 Usage: av daemon start [OPTIONS]
@@ -1041,6 +1918,8 @@ Options:
 
 ### `av daemon status`
 
+Edition: AV Lite
+
 ```text
 Usage: av daemon status [OPTIONS]
 
@@ -1052,6 +1931,8 @@ Options:
 
 ### `av daemon stop`
 
+Edition: AV Lite
+
 ```text
 Usage: av daemon stop [OPTIONS]
 
@@ -1061,19 +1942,54 @@ Options:
   --help  Show this message and exit.
 ```
 
-## `av diff`
+## `av device`
+
+Edition: AV Main
 
 ```text
-Usage: av diff [OPTIONS] [TARGET]
+Usage: av device [OPTIONS] COMMAND [ARGS]...
 
-  Semantic diff between two refs/commits (defaults: HEAD vs its parent).
-
-  Reports layer-level movement for safetensors models, chunk reuse for CDC-chunked checkpoints,
-  dataset changes, and byte totals — not just a file list. Changed notebooks get a cell-level
-  summary; --content adds per-array numeric differences.
+  This computer.
 
 Options:
-  --from TEXT               Compare TARGET against BASE instead of HEAD.
+  --help  Show this message and exit.
+
+Commands:
+  id  The two keyed hashes used for the trial and for device-bound licenses.
+```
+
+### `av device id`
+
+Edition: AV Main
+
+```text
+Usage: av device id [OPTIONS]
+
+  The two keyed hashes used for the trial and for device-bound licenses. The raw values are never
+  shown or sent.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `av diff`
+
+Edition: AV Lite (needs AV Main: --content)
+
+```text
+Usage: av diff [OPTIONS] [[A] B] [-- PATHS...]
+
+  Compare two commits: `av diff` (HEAD with its parent), `av diff B` (B with its parent), `av diff A
+  B`, optionally limited to `-- PATHS`.
+
+  Reports renames, stored bytes, chunk and layer reuse, changed safetensors tensors, text diffs and
+  where binary files differ. Changed notebooks get a cell-level summary; --content adds per-array
+  numeric differences.
+
+Options:
+  --from TEXT               Compare REF (default HEAD) against this commit.
+  --staged                  Compare the staged files with HEAD: what the next commit will record.
+  --working                 Compare the tracked files as they are now with HEAD, added or not.
   --content                 Also compare the numbers inside changed array files (npy/npz,
                             HDF5/NetCDF/CGNS, FITS, parquet, safetensors, torch checkpoints, ...).
   --rtol FLOAT              With --content: relative tolerance for allclose.  [default: 1e-06]
@@ -1085,6 +2001,8 @@ Options:
 ```
 
 ## `av docs`
+
+Edition: AV Main
 
 ```text
 Usage: av docs [OPTIONS] COMMAND [ARGS]...
@@ -1100,6 +2018,8 @@ Commands:
 
 ### `av docs sync`
 
+Edition: AV Main
+
 ```text
 Usage: av docs sync [OPTIONS]
 
@@ -1111,6 +2031,8 @@ Options:
 ```
 
 ## `av doctor`
+
+Edition: AV Lite
 
 ```text
 Usage: av doctor [OPTIONS]
@@ -1129,7 +2051,26 @@ Options:
   --help       Show this message and exit.
 ```
 
+## `av edition`
+
+Edition: AV Lite
+
+```text
+Usage: av edition [OPTIONS]
+
+  Show which edition is in effect (AV Lite or AV Main), or switch it. Repositories are never
+  converted.
+
+Options:
+  --set [lite|main|auto]  Switch to AV Lite, AV Main (installs it after a confirmation) or back to
+                          automatic.
+  --yes                   With --set main: install without asking.
+  --help                  Show this message and exit.
+```
+
 ## `av env`
+
+Edition: AV Main
 
 ```text
 Usage: av env [OPTIONS] COMMAND [ARGS]...
@@ -1145,6 +2086,8 @@ Commands:
 ```
 
 ### `av env replay`
+
+Edition: AV Main
 
 ```text
 Usage: av env replay [OPTIONS] [TARGET]
@@ -1173,6 +2116,8 @@ Options:
 
 ### `av env snapshot`
 
+Edition: AV Main
+
 ```text
 Usage: av env snapshot [OPTIONS]
 
@@ -1184,6 +2129,8 @@ Options:
 ```
 
 ## `av eval`
+
+Edition: AV Main
 
 ```text
 Usage: av eval [OPTIONS] COMMAND [ARGS]...
@@ -1206,6 +2153,8 @@ Commands:
 
 ### `av eval adapter`
 
+Edition: AV Main
+
 ```text
 Usage: av eval adapter [OPTIONS] COMMAND [ARGS]...
 
@@ -1222,6 +2171,8 @@ Commands:
 
 #### `av eval adapter add`
 
+Edition: AV Main
+
 ```text
 Usage: av eval adapter add [OPTIONS] NAME
 
@@ -1232,6 +2183,8 @@ Options:
 
 #### `av eval adapter list`
 
+Edition: AV Main
+
 ```text
 Usage: av eval adapter list [OPTIONS]
 
@@ -1241,6 +2194,8 @@ Options:
 ```
 
 #### `av eval adapter run`
+
+Edition: AV Main
 
 ```text
 Usage: av eval adapter run [OPTIONS] NAME
@@ -1256,6 +2211,8 @@ Options:
 
 ### `av eval freeze`
 
+Edition: AV Main
+
 ```text
 Usage: av eval freeze [OPTIONS] SUITE_ID
 
@@ -1267,6 +2224,8 @@ Options:
 
 ### `av eval list`
 
+Edition: AV Main
+
 ```text
 Usage: av eval list [OPTIONS]
 
@@ -1276,6 +2235,8 @@ Options:
 ```
 
 ### `av eval register`
+
+Edition: AV Main
 
 ```text
 Usage: av eval register [OPTIONS] NAME FILE
@@ -1289,6 +2250,8 @@ Options:
 
 ### `av eval results`
 
+Edition: AV Main
+
 ```text
 Usage: av eval results [OPTIONS]
 
@@ -1301,6 +2264,8 @@ Options:
 
 ### `av eval reveal`
 
+Edition: AV Main
+
 ```text
 Usage: av eval reveal [OPTIONS] RESULT_ID
 
@@ -1309,6 +2274,8 @@ Options:
 ```
 
 ### `av eval score`
+
+Edition: AV Main
 
 ```text
 Usage: av eval score [OPTIONS] SUITE_ID
@@ -1323,6 +2290,8 @@ Options:
 
 ### `av eval show`
 
+Edition: AV Main
+
 ```text
 Usage: av eval show [OPTIONS] SUITE_ID
 
@@ -1331,6 +2300,8 @@ Options:
 ```
 
 ## `av fetch`
+
+Edition: AV Lite
 
 ```text
 Usage: av fetch [OPTIONS] [PATHS]...
@@ -1342,15 +2313,20 @@ Usage: av fetch [OPTIONS] [PATHS]...
   them.
 
 Options:
-  --layer NAME   Restrict a layer-split entry to just these named layers (repeatable). Requires
-                 exactly one PATH — the single-layer partial-fetch capability no other tool in the
-                 benchmark suite has (see benchmarks/README.md).
-  --remote NAME  Registry to fetch from: a name from `av remote list` (default: origin).
-  --all          Prefetch every object HEAD's tree references, ignoring PATHS.
-  --help         Show this message and exit.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  --layer NAME                Restrict a layer-split entry to just these named layers (repeatable).
+                              Requires exactly one PATH — the single-layer partial-fetch capability
+                              no other tool in the benchmark suite has (see benchmarks/README.md).
+  --remote NAME               Registry to fetch from: a name from `av remote list` (default:
+                              origin).
+  --all                       Prefetch every object HEAD's tree references, ignoring PATHS.
+  --help                      Show this message and exit.
 ```
 
 ## `av file`
+
+Edition: AV Lite
 
 ```text
 Usage: av file [OPTIONS]
@@ -1369,6 +2345,8 @@ Options:
 
 ## `av freeze`
 
+Edition: AV Main
+
 ```text
 Usage: av freeze [OPTIONS] [COMMAND] [ARGS]...
 
@@ -1385,6 +2363,8 @@ Commands:
 
 ### `av freeze off`
 
+Edition: AV Main
+
 ```text
 Usage: av freeze off [OPTIONS]
 
@@ -1395,6 +2375,8 @@ Options:
 ```
 
 ### `av freeze on`
+
+Edition: AV Main
 
 ```text
 Usage: av freeze on [OPTIONS]
@@ -1408,6 +2390,8 @@ Options:
 
 ### `av freeze status`
 
+Edition: AV Main
+
 ```text
 Usage: av freeze status [OPTIONS]
 
@@ -1417,18 +2401,44 @@ Options:
   --help  Show this message and exit.
 ```
 
+## `av fsck`
+
+Edition: AV Lite
+
+```text
+Usage: av fsck [OPTIONS]
+
+  Verify local objects, commits, branches and tags. Exit 26 when something is damaged or missing.
+
+Options:
+  --quick  Check that objects exist without rehashing their content.
+  --help   Show this message and exit.
+```
+
 ## `av gc`
+
+Edition: AV Lite (needs AV Main: (no flag: remote registry garbage collection))
 
 ```text
 Usage: av gc [OPTIONS]
 
-  Trigger garbage collection on the remote CAS server.
+  Delete unused data. --local cleans this repository (try --local --dry-run first: it deletes
+  nothing); without it, the remote registry's storage is collected (AV Main).
 
 Options:
-  --help  Show this message and exit.
+  --compress    Instead of the remote run: store this repo's large objects compressed (lossless; ids
+                unchanged).
+  --decompress  Instead of the remote run: store every object of this repo as raw bytes again.
+  --local       Instead of the remote run: delete local objects that nothing refers to.
+  --dry-run     With --local: only report what would be deleted.
+  --grace TEXT  With --local: keep unreferenced objects younger than this (for example 14d, 12h,
+                0s).  [default: 14d]
+  --help        Show this message and exit.
 ```
 
 ## `av graph`
+
+Edition: AV Main
 
 ```text
 Usage: av graph [OPTIONS]
@@ -1441,6 +2451,8 @@ Options:
 ```
 
 ## `av handoff`
+
+Edition: AV Main
 
 ```text
 Usage: av handoff [OPTIONS] [COMMAND] [ARGS]...
@@ -1471,6 +2483,8 @@ Commands:
 
 ### `av handoff init`
 
+Edition: AV Main
+
 ```text
 Usage: av handoff init [OPTIONS]
 
@@ -1481,6 +2495,8 @@ Options:
 ```
 
 ### `av handoff log`
+
+Edition: AV Main
 
 ```text
 Usage: av handoff log [OPTIONS]
@@ -1493,6 +2509,8 @@ Options:
 
 ### `av handoff show`
 
+Edition: AV Main
+
 ```text
 Usage: av handoff show [OPTIONS] SNAPSHOT_ID
 
@@ -1503,6 +2521,8 @@ Options:
 ```
 
 ## `av hardware`
+
+Edition: AV Lite
 
 ```text
 Usage: av hardware [OPTIONS] COMMAND [ARGS]...
@@ -1520,6 +2540,8 @@ Commands:
 
 ### `av hardware profile`
 
+Edition: AV Lite
+
 ```text
 Usage: av hardware profile [OPTIONS]
 
@@ -1533,6 +2555,8 @@ Options:
 
 ### `av hardware show`
 
+Edition: AV Lite
+
 ```text
 Usage: av hardware show [OPTIONS]
 
@@ -1543,6 +2567,8 @@ Options:
 ```
 
 ### `av hardware verify`
+
+Edition: AV Lite
 
 ```text
 Usage: av hardware verify [OPTIONS]
@@ -1558,6 +2584,8 @@ Options:
 
 ## `av help`
 
+Edition: AV Lite
+
 ```text
 Usage: av help [OPTIONS] [COMMAND]...
 
@@ -1568,6 +2596,8 @@ Options:
 ```
 
 ## `av idp`
+
+Edition: AV Main
 
 ```text
 Usage: av idp [OPTIONS] COMMAND [ARGS]...
@@ -1586,6 +2616,8 @@ Commands:
 ```
 
 ### `av idp add`
+
+Edition: AV Main
 
 ```text
 Usage: av idp add [OPTIONS] NAME
@@ -1614,6 +2646,8 @@ Options:
 
 ### `av idp list`
 
+Edition: AV Main
+
 ```text
 Usage: av idp list [OPTIONS]
 
@@ -1624,6 +2658,8 @@ Options:
 ```
 
 ### `av idp remove`
+
+Edition: AV Main
 
 ```text
 Usage: av idp remove [OPTIONS] PROVIDER_ID
@@ -1637,6 +2673,8 @@ Options:
 
 ### `av idp show`
 
+Edition: AV Main
+
 ```text
 Usage: av idp show [OPTIONS] PROVIDER_ID
 
@@ -1647,6 +2685,8 @@ Options:
 ```
 
 ### `av idp test`
+
+Edition: AV Main
 
 ```text
 Usage: av idp test [OPTIONS] PROVIDER_ID
@@ -1659,6 +2699,8 @@ Options:
 
 ## `av import-lightning`
 
+Edition: AV Main
+
 ```text
 Usage: av import-lightning [OPTIONS] CHECKPOINT_PATH
 
@@ -1670,6 +2712,8 @@ Options:
 ```
 
 ## `av import-mlflow`
+
+Edition: AV Main
 
 ```text
 Usage: av import-mlflow [OPTIONS] RUN_ID
@@ -1684,6 +2728,8 @@ Options:
 
 ## `av import-pytorch`
 
+Edition: AV Main
+
 ```text
 Usage: av import-pytorch [OPTIONS] CHECKPOINT_PATH
 
@@ -1696,6 +2742,8 @@ Options:
 
 ## `av import-transformers`
 
+Edition: AV Main
+
 ```text
 Usage: av import-transformers [OPTIONS] CHECKPOINT_DIR
 
@@ -1707,6 +2755,8 @@ Options:
 ```
 
 ## `av improver`
+
+Edition: AV Main
 
 ```text
 Usage: av improver [OPTIONS] COMMAND [ARGS]...
@@ -1734,6 +2784,8 @@ Commands:
 
 ### `av improver apply`
 
+Edition: AV Main
+
 ```text
 Usage: av improver apply [OPTIONS] CHANGE_SET_ID
 
@@ -1748,6 +2800,8 @@ Options:
 
 ### `av improver current`
 
+Edition: AV Main
+
 ```text
 Usage: av improver current [OPTIONS]
 
@@ -1758,6 +2812,8 @@ Options:
 ```
 
 ### `av improver init`
+
+Edition: AV Main
 
 ```text
 Usage: av improver init [OPTIONS]
@@ -1771,6 +2827,8 @@ Options:
 
 ### `av improver lineage`
 
+Edition: AV Main
+
 ```text
 Usage: av improver lineage [OPTIONS] IMPROVER_ID
 
@@ -1782,6 +2840,8 @@ Options:
 ```
 
 ### `av improver list`
+
+Edition: AV Main
 
 ```text
 Usage: av improver list [OPTIONS]
@@ -1795,6 +2855,8 @@ Options:
 ```
 
 ### `av improver policy`
+
+Edition: AV Main
 
 ```text
 Usage: av improver policy [OPTIONS] COMMAND [ARGS]...
@@ -1813,6 +2875,8 @@ Commands:
 
 #### `av improver policy list`
 
+Edition: AV Main
+
 ```text
 Usage: av improver policy list [OPTIONS]
 
@@ -1822,6 +2886,8 @@ Options:
 
 #### `av improver policy remove`
 
+Edition: AV Main
+
 ```text
 Usage: av improver policy remove [OPTIONS] BRANCH
 
@@ -1830,6 +2896,8 @@ Options:
 ```
 
 #### `av improver policy set`
+
+Edition: AV Main
 
 ```text
 Usage: av improver policy set [OPTIONS] BRANCH
@@ -1850,6 +2918,8 @@ Options:
 
 ### `av improver promote`
 
+Edition: AV Main
+
 ```text
 Usage: av improver promote [OPTIONS] [CANDIDATE]
 
@@ -1868,6 +2938,8 @@ Options:
 
 ### `av improver propose`
 
+Edition: AV Main
+
 ```text
 Usage: av improver propose [OPTIONS]
 
@@ -1883,6 +2955,8 @@ Options:
 ```
 
 ### `av improver register`
+
+Edition: AV Main
 
 ```text
 Usage: av improver register [OPTIONS]
@@ -1902,6 +2976,8 @@ Options:
 
 ### `av improver review`
 
+Edition: AV Main
+
 ```text
 Usage: av improver review [OPTIONS] CHANGE_SET_ID
 
@@ -1915,6 +2991,8 @@ Options:
 
 ### `av improver rollback`
 
+Edition: AV Main
+
 ```text
 Usage: av improver rollback [OPTIONS]
 
@@ -1927,6 +3005,8 @@ Options:
 
 ### `av improver show`
 
+Edition: AV Main
+
 ```text
 Usage: av improver show [OPTIONS] IMPROVER_ID
 
@@ -1937,6 +3017,8 @@ Options:
 ```
 
 ### `av improver use`
+
+Edition: AV Main
 
 ```text
 Usage: av improver use [OPTIONS] IMPROVER_ID
@@ -1949,6 +3031,8 @@ Options:
 ```
 
 ## `av incident`
+
+Edition: AV Main
 
 ```text
 Usage: av incident [OPTIONS] {rollback}
@@ -1968,23 +3052,28 @@ Options:
 
 ## `av init`
 
+Edition: AV Lite
+
 ```text
 Usage: av init [OPTIONS]
 
   Initialize a new Aether-Vault repository in the current directory.
 
 Options:
-  --mode [local|enterprise]  Skip the interactive prompt and use this login mode.
-  -y, --yes                  Skip interactive prompts.
-  --no-repl                  Don't enter the interactive session after init (used by scripts/CI).
-  --protected                Non-interactive equivalent of choosing Protected + Generate a new
-                             token.
-  --token TEXT               Non-interactive equivalent of choosing Protected + Enter an existing
-                             token — for joining a registry someone else already protected.
-  --help                     Show this message and exit.
+  --mode [local|enterprise]   Skip the interactive prompt and use this login mode.
+  -y, --yes                   Skip interactive prompts.
+  --no-repl                   Don't enter the interactive session after init (used by scripts/CI).
+  --protected                 Non-interactive equivalent of choosing Protected + Generate a new
+                              token.
+  --token TEXT                Non-interactive equivalent of choosing Protected + Enter an existing
+                              token — for joining a registry someone else already protected.
+  --compress / --no-compress  Turn object compression on or off for this repository (default: off).
+  --help                      Show this message and exit.
 ```
 
 ## `av inspect`
+
+Edition: AV Main
 
 ```text
 Usage: av inspect [OPTIONS] TARGET
@@ -2004,6 +3093,8 @@ Options:
 
 ## `av lessons`
 
+Edition: AV Main
+
 ```text
 Usage: av lessons [OPTIONS] COMMAND [ARGS]...
 
@@ -2020,6 +3111,8 @@ Commands:
 
 ### `av lessons search`
 
+Edition: AV Main
+
 ```text
 Usage: av lessons search [OPTIONS] QUERY
 
@@ -2033,6 +3126,8 @@ Options:
 
 ### `av lessons show`
 
+Edition: AV Main
+
 ```text
 Usage: av lessons show [OPTIONS]
 
@@ -2045,6 +3140,8 @@ Options:
 
 ### `av lessons update`
 
+Edition: AV Main
+
 ```text
 Usage: av lessons update [OPTIONS] FILE
 
@@ -2054,7 +3151,69 @@ Options:
   --help  Show this message and exit.
 ```
 
+## `av license`
+
+Edition: AV Main
+
+```text
+Usage: av license [OPTIONS] COMMAND [ARGS]...
+
+  License keys.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  install  Check KEY (or a file holding it) and redeem it.
+  remove   Forget the stored license.
+  show     The license stored on this computer.
+```
+
+### `av license install`
+
+Edition: AV Main
+
+```text
+Usage: av license install [OPTIONS] KEY
+
+  Check KEY (or a file holding it) and redeem it.
+
+Options:
+  --local   Only store it here; do not redeem it on a server.
+  --server  Redeem it on this repository's registry.
+  --help    Show this message and exit.
+```
+
+### `av license remove`
+
+Edition: AV Main
+
+```text
+Usage: av license remove [OPTIONS]
+
+  Forget the stored license.
+
+Options:
+  --server  Also remove it from this repository's registry.
+  --help    Show this message and exit.
+```
+
+### `av license show`
+
+Edition: AV Main
+
+```text
+Usage: av license show [OPTIONS]
+
+  The license stored on this computer.
+
+Options:
+  --help  Show this message and exit.
+```
+
 ## `av lineage`
+
+Edition: AV Main
 
 ```text
 Usage: av lineage [OPTIONS] COMMAND [ARGS]...
@@ -2071,6 +3230,8 @@ Commands:
 
 ### `av lineage link`
 
+Edition: AV Main
+
 ```text
 Usage: av lineage link [OPTIONS]
 
@@ -2086,6 +3247,8 @@ Options:
 
 ### `av lineage show`
 
+Edition: AV Main
+
 ```text
 Usage: av lineage show [OPTIONS]
 
@@ -2096,6 +3259,8 @@ Options:
 ```
 
 ## `av list-meta`
+
+Edition: AV Lite
 
 ```text
 Usage: av list-meta [OPTIONS]
@@ -2108,6 +3273,8 @@ Options:
 
 ## `av list-users`
 
+Edition: AV Main
+
 ```text
 Usage: av list-users [OPTIONS]
 
@@ -2118,6 +3285,8 @@ Options:
 ```
 
 ## `av log`
+
+Edition: AV Lite
 
 ```text
 Usage: av log [OPTIONS]
@@ -2132,6 +3301,8 @@ Options:
 ```
 
 ## `av login`
+
+Edition: AV Lite
 
 ```text
 Usage: av login [OPTIONS]
@@ -2149,6 +3320,8 @@ Options:
 
 ## `av logout`
 
+Edition: AV Lite
+
 ```text
 Usage: av logout [OPTIONS]
 
@@ -2160,6 +3333,8 @@ Options:
 ```
 
 ## `av ls-files`
+
+Edition: AV Lite
 
 ```text
 Usage: av ls-files [OPTIONS]
@@ -2177,6 +3352,8 @@ Options:
 
 ## `av ls-tree`
 
+Edition: AV Lite
+
 ```text
 Usage: av ls-tree [OPTIONS] [REV] [PATH]
 
@@ -2188,6 +3365,8 @@ Options:
 ```
 
 ## `av math`
+
+Edition: AV Main
 
 ```text
 Usage: av math [OPTIONS] COMMAND [ARGS]...
@@ -2203,6 +3382,8 @@ Commands:
 ```
 
 ### `av math lean`
+
+Edition: AV Main
 
 ```text
 Usage: av math lean [OPTIONS] [DIRECTORY]
@@ -2220,6 +3401,8 @@ Options:
 ```
 
 ### `av math sympy`
+
+Edition: AV Main
 
 ```text
 Usage: av math sympy [OPTIONS] [EXPR_A] [EXPR_B]
@@ -2241,25 +3424,39 @@ Options:
 
 ## `av merge`
 
+Edition: AV Lite
+
 ```text
-Usage: av merge [OPTIONS] TARGET
+Usage: av merge [OPTIONS] [TARGET]
 
   Merge another branch or commit into the current branch. Tree-level three-way merge against the
   nearest common ancestor: per file, whichever side changed wins; if BOTH sides changed the same
   file differently, the merge aborts cleanly and lists the conflicts for --ours/--theirs to resolve.
+  --markers writes both versions into the text files instead, to be edited, added with `av add` and
+  finished with --continue.
 
 Options:
-  -m, --message TEXT      Override the default merge commit message.
-  --ours                  Resolve conflicting files by keeping THIS branch's version.
-  --theirs                Resolve conflicting files by taking TARGET's version.
-  --no-ff                 Create a merge commit even when a fast-forward would do.
-  -f, --force             Bypass an armed branch policy for this merge (recorded in output).
-  --conflict-report PATH  On conflict, also write the structured conflict report to this path
-                          (always written to .av/last_conflict.json regardless of this flag).
-  --help                  Show this message and exit.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  -m, --message TEXT          Override the default merge commit message.
+  --ours                      Resolve conflicting files by keeping THIS branch's version.
+  --theirs                    Resolve conflicting files by taking TARGET's version.
+  --no-ff                     Create a merge commit even when a fast-forward would do.
+  -f, --force                 Bypass an armed branch policy (recorded in output); with --resolve,
+                              --continue or --abort, overwrite edits that are in no commit.
+  --conflict-report PATH      On conflict, also write the structured conflict report to this path
+                              (always written to .av/last_conflict.json regardless of this flag).
+  --resolve PATH              After a conflict: take one side of PATH (with --ours or --theirs).
+  --continue                  Create the merge commit once every conflict is resolved.
+  --abort                     Forget the conflicting merge and restore this branch's files.
+  --markers                   On conflict, write both versions into each conflicting text file
+                              between <<<<<<< and >>>>>>>.
+  --help                      Show this message and exit.
 ```
 
 ## `av migrate`
+
+Edition: AV Main
 
 ```text
 Usage: av migrate [OPTIONS] COMMAND [ARGS]...
@@ -2276,6 +3473,8 @@ Commands:
 ```
 
 ### `av migrate export`
+
+Edition: AV Main
 
 ```text
 Usage: av migrate export [OPTIONS]
@@ -2297,6 +3496,8 @@ Options:
 
 ### `av migrate import`
 
+Edition: AV Main
+
 ```text
 Usage: av migrate import [OPTIONS]
 
@@ -2314,6 +3515,8 @@ Options:
 
 ### `av migrate verify`
 
+Edition: AV Main
+
 ```text
 Usage: av migrate verify [OPTIONS]
 
@@ -2326,7 +3529,387 @@ Options:
   --help            Show this message and exit.
 ```
 
+## `av owner`
+
+Edition: AV Main
+
+```text
+Usage: av owner [OPTIONS] COMMAND [ARGS]...
+
+  The owner's tools.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  grant           Make another verified account an admin or developer.
+  init            Make yourself the admin.
+  launch-check    Check everything that must be true before real money changes hands.
+  license         Issue, list and revoke license keys.
+  license-keygen  Make a signing key.
+  list            Every admin and developer.
+  login           Sign in with the admin key (AV_OWNER_KEY, the key file or a prompt).
+  price           Show and change every price.
+  reset-key       Replace the admin key.
+  revoke          Take an account's platform role away.
+```
+
+### `av owner grant`
+
+Edition: AV Main
+
+```text
+Usage: av owner grant [OPTIONS] EMAIL
+
+  Make another verified account an admin or developer.
+
+Options:
+  --role [admin|developer]  [required]
+  --help                    Show this message and exit.
+```
+
+### `av owner init`
+
+Edition: AV Main
+
+```text
+Usage: av owner init [OPTIONS]
+
+  Make yourself the admin. The key is written to the Desktop and never shown.
+
+Options:
+  --email TEXT      The owner's address.  [required]
+  --own-key         Choose the key yourself (at least 8 characters).
+  --container TEXT  The running engine container.
+  --direct          The server runs without Docker on this computer.
+  --key-file FILE   Default: Aether-Vault-Admin-Key.txt on the Desktop.
+  --help            Show this message and exit.
+```
+
+### `av owner launch-check`
+
+Edition: AV Main
+
+```text
+Usage: av owner launch-check [OPTIONS]
+
+  Check everything that must be true before real money changes hands.
+
+Options:
+  --legal-reviewed         Terms, privacy, imprint and license texts were checked.
+  --vat-reviewed           You know how VAT is reported.
+  --license-key-backed-up  The private license signing key is backed up.
+  --help                   Show this message and exit.
+```
+
+### `av owner license`
+
+Edition: AV Main
+
+```text
+Usage: av owner license [OPTIONS] COMMAND [ARGS]...
+
+  Issue, list and revoke license keys.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  issue   Sign a new license key.
+  list    Every license issued from this computer.
+  revoke  Mark a key revoked, here and on the server you are signed in to as an admin.
+```
+
+#### `av owner license issue`
+
+Edition: AV Main
+
+```text
+Usage: av owner license issue [OPTIONS]
+
+  Sign a new license key.
+
+Options:
+  --firm TEXT                     Who the license is for.  [required]
+  --plan [pro|team|enterprise|enterprise_plus]
+  --users INTEGER RANGE           [x>=1]
+  --days INTEGER RANGE            [1<=x<=365]
+  --device HASH                   Bind to one computer (`av device id`).
+  --trial                         A 14-day key for one computer.
+  --help                          Show this message and exit.
+```
+
+#### `av owner license list`
+
+Edition: AV Main
+
+```text
+Usage: av owner license list [OPTIONS]
+
+  Every license issued from this computer.
+
+Options:
+  --help  Show this message and exit.
+```
+
+#### `av owner license revoke`
+
+Edition: AV Main
+
+```text
+Usage: av owner license revoke [OPTIONS] LICENSE_ID
+
+  Mark a key revoked, here and on the server you are signed in to as an admin.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av owner license-keygen`
+
+Edition: AV Main
+
+```text
+Usage: av owner license-keygen [OPTIONS]
+
+  Make a signing key. The private half stays in your home folder; the public half ships with the
+  package.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av owner list`
+
+Edition: AV Main
+
+```text
+Usage: av owner list [OPTIONS]
+
+  Every admin and developer.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av owner login`
+
+Edition: AV Main
+
+```text
+Usage: av owner login [OPTIONS]
+
+  Sign in with the admin key (AV_OWNER_KEY, the key file or a prompt).
+
+Options:
+  --email TEXT     [required]
+  --url TEXT       The server (default: the active account's).
+  --key-file FILE  Default: Aether-Vault-Admin-Key.txt on the Desktop.
+  --help           Show this message and exit.
+```
+
+### `av owner price`
+
+Edition: AV Main
+
+```text
+Usage: av owner price [OPTIONS] COMMAND [ARGS]...
+
+  Show and change every price.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  adjust   Raise or lower prices together.
+  history  Earlier changes.
+  list     The prices in force.
+  set      Set values of a plan, `discount:NAME` or `service:NAME`.
+  undo     Take back the newest change.
+```
+
+#### `av owner price adjust`
+
+Edition: AV Main
+
+```text
+Usage: av owner price adjust [OPTIONS]
+
+  Raise or lower prices together.
+
+Options:
+  --all        Every plan that costs something.
+  --plan TEXT  One plan.
+  --by TEXT    +10% or -2 (euros); write --by=-2.  [required]
+  --exact      Do not round.
+  --yes        Do not ask.
+  --dry-run    Only show what would change.
+  --server     Change the signed-in server's price book.
+  --help       Show this message and exit.
+```
+
+#### `av owner price history`
+
+Edition: AV Main
+
+```text
+Usage: av owner price history [OPTIONS]
+
+  Earlier changes.
+
+Options:
+  --server
+  --help    Show this message and exit.
+```
+
+#### `av owner price list`
+
+Edition: AV Main
+
+```text
+Usage: av owner price list [OPTIONS]
+
+  The prices in force.
+
+Options:
+  --server
+  --help    Show this message and exit.
+```
+
+#### `av owner price set`
+
+Edition: AV Main
+
+```text
+Usage: av owner price set [OPTIONS] TARGET
+
+  Set values of a plan, `discount:NAME` or `service:NAME`.
+
+Options:
+  --base TEXT                 Monthly price in euros (services: one-time).
+  --per-user TEXT             Price per extra user in euros.
+  --included-users TEXT
+  --max-users TEXT            A number or 'none'.
+  --storage-gb TEXT
+  --storage-per-user-gb TEXT
+  --overage TEXT              Euros per extra GB and month.
+  --percent TEXT              Discounts only.
+  --limit TEXT                Discounts only: how many customers.
+  --yes                       Do not ask.
+  --dry-run                   Only show what would change.
+  --server                    Change the signed-in server's price book.
+  --help                      Show this message and exit.
+```
+
+#### `av owner price undo`
+
+Edition: AV Main
+
+```text
+Usage: av owner price undo [OPTIONS]
+
+  Take back the newest change.
+
+Options:
+  --server
+  --help    Show this message and exit.
+```
+
+### `av owner reset-key`
+
+Edition: AV Main
+
+```text
+Usage: av owner reset-key [OPTIONS]
+
+  Replace the admin key. The old key and every admin sign-in stop working.
+
+Options:
+  --email TEXT      [required]
+  --url TEXT
+  --own-key
+  --local           On the server itself, without email.
+  --wait-approval   Wait for the button in the mail instead of typing the code.
+  --container TEXT
+  --direct
+  --key-file FILE   Default: Aether-Vault-Admin-Key.txt on the Desktop.
+  --help            Show this message and exit.
+```
+
+### `av owner revoke`
+
+Edition: AV Main
+
+```text
+Usage: av owner revoke [OPTIONS] EMAIL
+
+  Take an account's platform role away.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `av page`
+
+Edition: AV Main
+
+```text
+Usage: av page [OPTIONS] COMMAND [ARGS]...
+
+  A public page and badge for this model: lineage and metrics, no files.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  list      This workspace's public pages.
+  publish   Make the current project's lineage and metrics public.
+  withdraw  Take the current project's page offline.
+```
+
+### `av page list`
+
+Edition: AV Main
+
+```text
+Usage: av page list [OPTIONS]
+
+  This workspace's public pages.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av page publish`
+
+Edition: AV Main
+
+```text
+Usage: av page publish [OPTIONS]
+
+  Make the current project's lineage and metrics public.
+
+Options:
+  -y, --yes  Do not ask first.
+  --help     Show this message and exit.
+```
+
+### `av page withdraw`
+
+Edition: AV Main
+
+```text
+Usage: av page withdraw [OPTIONS]
+
+  Take the current project's page offline.
+
+Options:
+  --help  Show this message and exit.
+```
+
 ## `av physics`
+
+Edition: AV Main
 
 ```text
 Usage: av physics [OPTIONS] COMMAND [ARGS]...
@@ -2344,6 +3927,8 @@ Commands:
 
 ### `av physics check`
 
+Edition: AV Main
+
 ```text
 Usage: av physics check [OPTIONS] ARRAYS_FILE
 
@@ -2359,6 +3944,8 @@ Options:
 ```
 
 ### `av physics uq`
+
+Edition: AV Main
 
 ```text
 Usage: av physics uq [OPTIONS]
@@ -2376,6 +3963,8 @@ Options:
 ```
 
 ### `av physics validate`
+
+Edition: AV Main
 
 ```text
 Usage: av physics validate [OPTIONS]
@@ -2404,6 +3993,8 @@ Options:
 
 ## `av plan`
 
+Edition: AV Main
+
 ```text
 Usage: av plan [OPTIONS] COMMAND [ARGS]...
 
@@ -2421,6 +4012,8 @@ Commands:
 
 ### `av plan attach`
 
+Edition: AV Main
+
 ```text
 Usage: av plan attach [OPTIONS] PLAN_ID
 
@@ -2430,6 +4023,8 @@ Options:
 ```
 
 ### `av plan create`
+
+Edition: AV Main
 
 ```text
 Usage: av plan create [OPTIONS] FILE
@@ -2442,6 +4037,8 @@ Options:
 
 ### `av plan show`
 
+Edition: AV Main
+
 ```text
 Usage: av plan show [OPTIONS] PLAN_ID
 
@@ -2450,6 +4047,8 @@ Options:
 ```
 
 ### `av plan validate`
+
+Edition: AV Main
 
 ```text
 Usage: av plan validate [OPTIONS] FILE
@@ -2463,6 +4062,8 @@ Options:
 
 ## `av policy`
 
+Edition: AV Main
+
 ```text
 Usage: av policy [OPTIONS] COMMAND [ARGS]...
 
@@ -2472,13 +4073,78 @@ Options:
   --help  Show this message and exit.
 
 Commands:
+  company  Rules every project must meet (Enterprise).
   list
-  pack    Signed, hash-chained, append-only publication log for promotion-rule changes.
+  pack     Signed, hash-chained, append-only publication log for promotion-rule changes.
   remove
-  set     Require METRIC OP baseline/threshold and/or a valid signature before writes land on...
+  set      Require METRIC OP baseline/threshold and/or a valid signature before writes land on...
+```
+
+### `av policy company`
+
+Edition: AV Main
+
+```text
+Usage: av policy company [OPTIONS] COMMAND [ARGS]...
+
+  Rules every project must meet (Enterprise).
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  clear  Remove the company rules.
+  set    Replace the company rules.
+  show   The rules in force.
+```
+
+#### `av policy company clear`
+
+Edition: AV Main
+
+```text
+Usage: av policy company clear [OPTIONS]
+
+  Remove the company rules.
+
+Options:
+  --help  Show this message and exit.
+```
+
+#### `av policy company set`
+
+Edition: AV Main
+
+```text
+Usage: av policy company set [OPTIONS]
+
+  Replace the company rules.
+
+Options:
+  --require-review
+  --require-canaries
+  --require-signature
+  --rule METRIC OP VALUE  For example "val_loss < previous" or "accuracy >= 0.9".
+  --branch TEXT           Protected branches (default: main).
+  --help                  Show this message and exit.
+```
+
+#### `av policy company show`
+
+Edition: AV Main
+
+```text
+Usage: av policy company show [OPTIONS]
+
+  The rules in force.
+
+Options:
+  --help  Show this message and exit.
 ```
 
 ### `av policy list`
+
+Edition: AV Main
 
 ```text
 Usage: av policy list [OPTIONS]
@@ -2488,6 +4154,8 @@ Options:
 ```
 
 ### `av policy pack`
+
+Edition: AV Main
 
 ```text
 Usage: av policy pack [OPTIONS] COMMAND [ARGS]...
@@ -2506,6 +4174,8 @@ Commands:
 
 #### `av policy pack log`
 
+Edition: AV Main
+
 ```text
 Usage: av policy pack log [OPTIONS]
 
@@ -2518,6 +4188,8 @@ Options:
 ```
 
 #### `av policy pack publish`
+
+Edition: AV Main
 
 ```text
 Usage: av policy pack publish [OPTIONS] FILE
@@ -2532,6 +4204,8 @@ Options:
 
 #### `av policy pack show`
 
+Edition: AV Main
+
 ```text
 Usage: av policy pack show [OPTIONS] PACK_ID
 
@@ -2542,6 +4216,8 @@ Options:
 ```
 
 #### `av policy pack verify`
+
+Edition: AV Main
 
 ```text
 Usage: av policy pack verify [OPTIONS] PACK_ID
@@ -2554,6 +4230,8 @@ Options:
 
 ### `av policy remove`
 
+Edition: AV Main
+
 ```text
 Usage: av policy remove [OPTIONS] BRANCH
 
@@ -2562,6 +4240,8 @@ Options:
 ```
 
 ### `av policy set`
+
+Edition: AV Main
 
 ```text
 Usage: av policy set [OPTIONS] BRANCH [METRIC] [<|<=|>|>=]
@@ -2583,7 +4263,39 @@ Options:
   --help               Show this message and exit.
 ```
 
+## `av project`
+
+Edition: AV Main
+
+```text
+Usage: av project [OPTIONS] COMMAND [ARGS]...
+
+  Projects on the registry.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  delete  Move a project to the trash.
+```
+
+### `av project delete`
+
+Edition: AV Main
+
+```text
+Usage: av project delete [OPTIONS] NAME
+
+  Move a project to the trash. Local repositories are not touched.
+
+Options:
+  --yes   Do not ask.
+  --help  Show this message and exit.
+```
+
 ## `av promote`
+
+Edition: AV Main
 
 ```text
 Usage: av promote [OPTIONS] [CANDIDATE]
@@ -2599,6 +4311,8 @@ Options:
 ```
 
 ## `av prove`
+
+Edition: AV Main
 
 ```text
 Usage: av prove [OPTIONS]
@@ -2619,6 +4333,8 @@ Options:
 
 ## `av pull`
 
+Edition: AV Lite
+
 ```text
 Usage: av pull [OPTIONS]
 
@@ -2629,25 +4345,34 @@ Usage: av pull [OPTIONS]
   tip>` resolves it explicitly.
 
 Options:
-  -f, --force    Discard uncommitted local changes instead of aborting.
-  --remote NAME  Registry to pull from: a name from `av remote list` (default: origin).
-  --help         Show this message and exit.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  -f, --force                 Discard uncommitted local changes instead of aborting.
+  --remote NAME               Registry to pull from: a name from `av remote list` (default: origin).
+  --help                      Show this message and exit.
 ```
 
 ## `av push`
 
+Edition: AV Lite
+
 ```text
-Usage: av push [OPTIONS]
+Usage: av push [OPTIONS] [REMOTE]
 
   Retry pushing locally committed but not-yet-synced commits (and tags) to the registry.
 
 Options:
-  --remote NAME  Registry to push to: a name from `av remote list` (default: origin).
-  --tags         Also (re)queue every local tag for this push, not only the pending ones.
-  --help         Show this message and exit.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  --remote NAME               Registry to push to: a name from `av remote list` (default: origin).
+  --tags                      Also (re)queue every local tag for this push, not only the pending
+                              ones.
+  --help                      Show this message and exit.
 ```
 
 ## `av quant`
+
+Edition: AV Main
 
 ```text
 Usage: av quant [OPTIONS] COMMAND [ARGS]...
@@ -2666,6 +4391,8 @@ Commands:
 ```
 
 ### `av quant backtest`
+
+Edition: AV Main
 
 ```text
 Usage: av quant backtest [OPTIONS] DIRECTORY
@@ -2687,6 +4414,8 @@ Options:
 ```
 
 ### `av quant cv`
+
+Edition: AV Main
 
 ```text
 Usage: av quant cv [OPTIONS]
@@ -2712,6 +4441,8 @@ Options:
 ```
 
 ### `av quant dsr`
+
+Edition: AV Main
 
 ```text
 Usage: av quant dsr [OPTIONS]
@@ -2743,6 +4474,8 @@ Options:
 
 ### `av quant leakage`
 
+Edition: AV Main
+
 ```text
 Usage: av quant leakage [OPTIONS]
 
@@ -2767,6 +4500,8 @@ Options:
 
 ### `av quant metrics`
 
+Edition: AV Main
+
 ```text
 Usage: av quant metrics [OPTIONS] FILE
 
@@ -2790,6 +4525,8 @@ Options:
 
 ## `av reflog`
 
+Edition: AV Lite
+
 ```text
 Usage: av reflog [OPTIONS] [REF]
 
@@ -2801,6 +4538,8 @@ Options:
 ```
 
 ## `av registry`
+
+Edition: AV Main
 
 ```text
 Usage: av registry [OPTIONS] COMMAND [ARGS]...
@@ -2822,6 +4561,8 @@ Commands:
 
 ### `av registry attest`
 
+Edition: AV Main
+
 ```text
 Usage: av registry attest [OPTIONS] COMMIT_HASH
 
@@ -2832,6 +4573,8 @@ Options:
 ```
 
 ### `av registry export`
+
+Edition: AV Main
 
 ```text
 Usage: av registry export [OPTIONS] OUT_DIR
@@ -2850,6 +4593,8 @@ Options:
 
 ### `av registry export-signature`
 
+Edition: AV Main
+
 ```text
 Usage: av registry export-signature [OPTIONS] COMMIT_HASH
 
@@ -2864,6 +4609,8 @@ Options:
 
 ### `av registry keygen`
 
+Edition: AV Main
+
 ```text
 Usage: av registry keygen [OPTIONS]
 
@@ -2876,6 +4623,8 @@ Options:
 ```
 
 ### `av registry keys`
+
+Edition: AV Main
 
 ```text
 Usage: av registry keys [OPTIONS] COMMAND [ARGS]...
@@ -2894,6 +4643,8 @@ Commands:
 
 #### `av registry keys fingerprint`
 
+Edition: AV Main
+
 ```text
 Usage: av registry keys fingerprint [OPTIONS]
 
@@ -2906,6 +4657,8 @@ Options:
 
 #### `av registry keys list`
 
+Edition: AV Main
+
 ```text
 Usage: av registry keys list [OPTIONS]
 
@@ -2917,6 +4670,8 @@ Options:
 ```
 
 #### `av registry keys rotate`
+
+Edition: AV Main
 
 ```text
 Usage: av registry keys rotate [OPTIONS]
@@ -2931,6 +4686,8 @@ Options:
 ```
 
 ### `av registry restore`
+
+Edition: AV Main
 
 ```text
 Usage: av registry restore [OPTIONS] ARCHIVE_DIR
@@ -2954,6 +4711,8 @@ Options:
 
 ### `av registry verify`
 
+Edition: AV Main
+
 ```text
 Usage: av registry verify [OPTIONS] COMMIT_HASH
 
@@ -2969,6 +4728,8 @@ Options:
 ```
 
 ## `av remote`
+
+Edition: AV Lite
 
 ```text
 Usage: av remote [OPTIONS] [COMMAND] [ARGS]...
@@ -2989,6 +4750,8 @@ Commands:
 
 ### `av remote add`
 
+Edition: AV Lite
+
 ```text
 Usage: av remote add [OPTIONS] NAME URL
 
@@ -2999,6 +4762,8 @@ Options:
 ```
 
 ### `av remote list`
+
+Edition: AV Lite
 
 ```text
 Usage: av remote list [OPTIONS]
@@ -3011,6 +4776,8 @@ Options:
 
 ### `av remote remove`
 
+Edition: AV Lite
+
 ```text
 Usage: av remote remove [OPTIONS] NAME
 
@@ -3021,6 +4788,8 @@ Options:
 ```
 
 ### `av remote rename`
+
+Edition: AV Lite
 
 ```text
 Usage: av remote rename [OPTIONS] OLD NEW
@@ -3033,16 +4802,22 @@ Options:
 
 ### `av remote set-url`
 
+Edition: AV Lite
+
 ```text
 Usage: av remote set-url [OPTIONS] NAME URL
 
   Point remote NAME at URL (origin updates the repo's own remote_url).
 
 Options:
-  --help  Show this message and exit.
+  --allow-insecure-auth  Send your access token to this remote even over plain http (a trusted
+                         network only).
+  --help                 Show this message and exit.
 ```
 
 ### `av remote show`
+
+Edition: AV Lite
 
 ```text
 Usage: av remote show [OPTIONS] NAME
@@ -3055,6 +4830,8 @@ Options:
 
 ## `av remove-user`
 
+Edition: AV Main
+
 ```text
 Usage: av remove-user [OPTIONS] NAME
 
@@ -3065,6 +4842,8 @@ Options:
 ```
 
 ## `av replay`
+
+Edition: AV Main
 
 ```text
 Usage: av replay [OPTIONS] [TARGET]
@@ -3093,6 +4872,8 @@ Options:
 
 ## `av replay-actions`
 
+Edition: AV Main
+
 ```text
 Usage: av replay-actions [OPTIONS] TARGET
 
@@ -3101,12 +4882,19 @@ Usage: av replay-actions [OPTIONS] TARGET
   decisions reproduction; this command deliberately does not auto-chain that heavier step itself.
 
 Options:
-  --execute  Actually re-run each logged action's command via the local driver (default: print the
-             recorded decision sequence only, no execution).
-  --help     Show this message and exit.
+  --execute                       Actually re-run each logged action's command (default: print the
+                                  recorded decision sequence only). Needs a log signed by a trusted
+                                  key and a non-local --driver.
+  --driver [docker|kubernetes|slurm]
+                                  The isolated driver to run replayed commands on (required with
+                                  --execute).
+  --yes                           Confirm --execute without a prompt (required in json mode).
+  --help                          Show this message and exit.
 ```
 
 ## `av repro`
+
+Edition: AV Main
 
 ```text
 Usage: av repro [OPTIONS] COMMAND [ARGS]...
@@ -3123,6 +4911,8 @@ Commands:
 
 ### `av repro capture`
 
+Edition: AV Main
+
 ```text
 Usage: av repro capture [OPTIONS]
 
@@ -3136,6 +4926,8 @@ Options:
 ```
 
 ### `av repro check`
+
+Edition: AV Main
 
 ```text
 Usage: av repro check [OPTIONS] RUN_ID
@@ -3155,6 +4947,8 @@ Options:
 
 ## `av reset`
 
+Edition: AV Lite
+
 ```text
 Usage: av reset [OPTIONS] REV
 
@@ -3170,6 +4964,8 @@ Options:
 
 ## `av restore`
 
+Edition: AV Lite
+
 ```text
 Usage: av restore [OPTIONS] PATHS...
 
@@ -3178,14 +4974,20 @@ Usage: av restore [OPTIONS] PATHS...
   Unlike checkout this leaves HEAD, the index and every other file alone, so a caller can recover a
   single artifact from a dirty tree; the path reads as modified until it is added. Nothing is
   written unless every PATH is in the commit and, with no server, all its objects are here and
-  intact. A missing or corrupt object fails with a non-zero exit.
+  intact. A missing or corrupt object fails with a non-zero exit. A file with changes that are in no
+  commit is not overwritten without --force. HEAD is the commit you are on, HEAD~1 the one before
+  it.
 
 Options:
-  --source TEXT  Commit hash (or unique prefix) to restore from.  [required]
+  --source TEXT  Where to restore from: a commit hash (or unique prefix), a tag, a branch, HEAD or
+                 HEAD~1.  [default: HEAD]
+  --force        Overwrite changes that are in no commit (they are lost).
   --help         Show this message and exit.
 ```
 
 ## `av revert`
+
+Edition: AV Lite
 
 ```text
 Usage: av revert [OPTIONS] REV
@@ -3201,6 +5003,8 @@ Options:
 ```
 
 ## `av review`
+
+Edition: AV Main
 
 ```text
 Usage: av review [OPTIONS] COMMAND [ARGS]...
@@ -3218,6 +5022,8 @@ Commands:
 
 ### `av review approve`
 
+Edition: AV Main
+
 ```text
 Usage: av review approve [OPTIONS] TARGET_ID
 
@@ -3230,6 +5036,8 @@ Options:
 
 ### `av review list`
 
+Edition: AV Main
+
 ```text
 Usage: av review list [OPTIONS]
 
@@ -3240,6 +5048,8 @@ Options:
 ```
 
 ### `av review reject`
+
+Edition: AV Main
 
 ```text
 Usage: av review reject [OPTIONS] TARGET_ID
@@ -3253,6 +5063,8 @@ Options:
 
 ## `av rm`
 
+Edition: AV Lite
+
 ```text
 Usage: av rm [OPTIONS] PATHS...
 
@@ -3263,10 +5075,13 @@ Usage: av rm [OPTIONS] PATHS...
 
 Options:
   --cached  Stop tracking only; keep the file on disk.
+  --force   Delete files even when their content is in no commit (it is lost).
   --help    Show this message and exit.
 ```
 
 ## `av role`
+
+Edition: AV Main
 
 ```text
 Usage: av role [OPTIONS] COMMAND [ARGS]...
@@ -3287,6 +5102,8 @@ Commands:
 
 ### `av role bindings`
 
+Edition: AV Main
+
 ```text
 Usage: av role bindings [OPTIONS]
 
@@ -3298,6 +5115,8 @@ Options:
 ```
 
 ### `av role create`
+
+Edition: AV Main
 
 ```text
 Usage: av role create [OPTIONS] NAME
@@ -3312,6 +5131,8 @@ Options:
 
 ### `av role grant`
 
+Edition: AV Main
+
 ```text
 Usage: av role grant [OPTIONS] {user|group|token} SUBJECT_ID ROLE_ID
 
@@ -3324,6 +5145,8 @@ Options:
 
 ### `av role list`
 
+Edition: AV Main
+
 ```text
 Usage: av role list [OPTIONS]
 
@@ -3334,6 +5157,8 @@ Options:
 ```
 
 ### `av role revoke`
+
+Edition: AV Main
 
 ```text
 Usage: av role revoke [OPTIONS] BINDING_ID
@@ -3346,6 +5171,8 @@ Options:
 
 ### `av role show`
 
+Edition: AV Main
+
 ```text
 Usage: av role show [OPTIONS] ROLE_REF
 
@@ -3356,6 +5183,8 @@ Options:
 ```
 
 ## `av run`
+
+Edition: AV Main
 
 ```text
 Usage: av run [OPTIONS] COMMAND [ARGS]...
@@ -3377,6 +5206,8 @@ Commands:
 ```
 
 ### `av run auto-stop-check`
+
+Edition: AV Main
 
 ```text
 Usage: av run auto-stop-check [OPTIONS] RUN_ID
@@ -3401,6 +5232,8 @@ Options:
 
 ### `av run branch-policy`
 
+Edition: AV Main
+
 ```text
 Usage: av run branch-policy [OPTIONS] COMMAND [ARGS]...
 
@@ -3417,6 +5250,8 @@ Commands:
 
 #### `av run branch-policy check`
 
+Edition: AV Main
+
 ```text
 Usage: av run branch-policy check [OPTIONS] RUN_ID
 
@@ -3425,6 +5260,8 @@ Options:
 ```
 
 #### `av run branch-policy set`
+
+Edition: AV Main
 
 ```text
 Usage: av run branch-policy set [OPTIONS]
@@ -3438,6 +5275,8 @@ Options:
 
 #### `av run branch-policy show`
 
+Edition: AV Main
+
 ```text
 Usage: av run branch-policy show [OPTIONS]
 
@@ -3446,6 +5285,8 @@ Options:
 ```
 
 ### `av run finish`
+
+Edition: AV Main
 
 ```text
 Usage: av run finish [OPTIONS]
@@ -3460,6 +5301,8 @@ Options:
 
 ### `av run integrity-check`
 
+Edition: AV Main
+
 ```text
 Usage: av run integrity-check [OPTIONS] RUN_ID
 
@@ -3473,6 +5316,8 @@ Options:
 ```
 
 ### `av run list`
+
+Edition: AV Main
 
 ```text
 Usage: av run list [OPTIONS]
@@ -3490,6 +5335,8 @@ Options:
 
 ### `av run show`
 
+Edition: AV Main
+
 ```text
 Usage: av run show [OPTIONS] RUN_ID
 
@@ -3500,6 +5347,8 @@ Options:
 ```
 
 ### `av run start`
+
+Edition: AV Main
 
 ```text
 Usage: av run start [OPTIONS] [NAME]
@@ -3520,6 +5369,8 @@ Options:
 
 ### `av run stop`
 
+Edition: AV Main
+
 ```text
 Usage: av run stop [OPTIONS] RUN_ID
 
@@ -3533,6 +5384,8 @@ Options:
 ```
 
 ## `av sandbox`
+
+Edition: AV Main
 
 ```text
 Usage: av sandbox [OPTIONS] COMMAND [ARGS]...
@@ -3552,6 +5405,8 @@ Commands:
 
 ### `av sandbox cancel`
 
+Edition: AV Main
+
 ```text
 Usage: av sandbox cancel [OPTIONS] JOB_ID
 
@@ -3563,6 +5418,8 @@ Options:
 
 ### `av sandbox logs`
 
+Edition: AV Main
+
 ```text
 Usage: av sandbox logs [OPTIONS] JOB_ID
 
@@ -3573,6 +5430,8 @@ Options:
 ```
 
 ### `av sandbox queue`
+
+Edition: AV Main
 
 ```text
 Usage: av sandbox queue [OPTIONS]
@@ -3589,6 +5448,8 @@ Options:
 
 ### `av sandbox run`
 
+Edition: AV Main
+
 ```text
 Usage: av sandbox run [OPTIONS] COMMAND...
 
@@ -3597,8 +5458,9 @@ Usage: av sandbox run [OPTIONS] COMMAND...
 
 Options:
   --driver [local|docker|kubernetes|slurm]
-                                  [default: local]
-  --job-id TEXT                   Defaults to a fresh uuid.
+                                  Where the job runs. `local` is a plain process with NO isolation;
+                                  use docker, kubernetes or slurm for untrusted work.  [required]
+  --job-id TEXT                   1-63 letters, digits, '_' or '-'. Defaults to a fresh uuid.
   --improver TEXT                 Enforce this improver version's tool manifest (default: maximally
                                   restrictive).
   --mount TEXT                    "host:container[:ro|rw]" (repeatable).
@@ -3612,6 +5474,8 @@ Options:
 
 ### `av sandbox status`
 
+Edition: AV Main
+
 ```text
 Usage: av sandbox status [OPTIONS] JOB_ID
 
@@ -3622,6 +5486,8 @@ Options:
 ```
 
 ## `av scheduler`
+
+Edition: AV Main
 
 ```text
 Usage: av scheduler [OPTIONS] COMMAND [ARGS]...
@@ -3637,6 +5503,8 @@ Commands:
 
 ### `av scheduler queue`
 
+Edition: AV Main
+
 ```text
 Usage: av scheduler queue [OPTIONS]
 
@@ -3648,6 +5516,8 @@ Options:
 ```
 
 ## `av scim`
+
+Edition: AV Main
 
 ```text
 Usage: av scim [OPTIONS] COMMAND [ARGS]...
@@ -3664,6 +5534,8 @@ Commands:
 
 ### `av scim status`
 
+Edition: AV Main
+
 ```text
 Usage: av scim status [OPTIONS]
 
@@ -3676,6 +5548,8 @@ Options:
 ```
 
 ### `av scim token`
+
+Edition: AV Main
 
 ```text
 Usage: av scim token [OPTIONS] COMMAND [ARGS]...
@@ -3692,6 +5566,8 @@ Commands:
 
 #### `av scim token create`
 
+Edition: AV Main
+
 ```text
 Usage: av scim token create [OPTIONS] NAME
 
@@ -3705,6 +5581,8 @@ Options:
 
 #### `av scim token revoke`
 
+Edition: AV Main
+
 ```text
 Usage: av scim token revoke [OPTIONS] TOKEN_ID
 
@@ -3716,6 +5594,8 @@ Options:
 ```
 
 ## `av search`
+
+Edition: AV Main
 
 ```text
 Usage: av search [OPTIONS] COMMAND [ARGS]...
@@ -3730,6 +5610,8 @@ Commands:
 ```
 
 ### `av search runs`
+
+Edition: AV Main
 
 ```text
 Usage: av search runs [OPTIONS]
@@ -3747,6 +5629,8 @@ Options:
 
 ## `av secrets`
 
+Edition: AV Main
+
 ```text
 Usage: av secrets [OPTIONS] COMMAND [ARGS]...
 
@@ -3763,6 +5647,8 @@ Commands:
 
 ### `av secrets seal`
 
+Edition: AV Main
+
 ```text
 Usage: av secrets seal [OPTIONS]
 
@@ -3777,6 +5663,8 @@ Options:
 
 ### `av secrets status`
 
+Edition: AV Main
+
 ```text
 Usage: av secrets status [OPTIONS]
 
@@ -3789,6 +5677,8 @@ Options:
 ```
 
 ### `av secrets unseal`
+
+Edition: AV Main
 
 ```text
 Usage: av secrets unseal [OPTIONS]
@@ -3804,6 +5694,8 @@ Options:
 
 ## `av show`
 
+Edition: AV Lite
+
 ```text
 Usage: av show [OPTIONS] [REV]
 
@@ -3818,18 +5710,20 @@ Options:
 
 ## `av stash`
 
+Edition: AV Lite
+
 ```text
 Usage: av stash [OPTIONS] [COMMAND] [ARGS]...
 
-  Temporarily shelve uncommitted changes (staged + modified tracked files).
+  Temporarily shelve uncommitted changes: staged, modified and deleted tracked files.
 
-  Reverts the working tree to match HEAD — same scope as `git stash`: staged and modified tracked
-  files, not untracked or deleted ones — so `checkout`/`branch` can proceed without --force. `av
-  stash pop` brings everything back exactly as it was, staged or not.
+  Reverts the working tree to match HEAD, as `git stash` does, so `checkout`/`switch` can proceed
+  without --force. Untracked files stay unless -u is given. `av stash pop` brings everything back.
 
 Options:
-  -m, --message TEXT  Optional label for this stash.
-  --help              Show this message and exit.
+  -m, --message TEXT       Optional label for this stash.
+  -u, --include-untracked  Also shelve untracked files.
+  --help                   Show this message and exit.
 
 Commands:
   apply  Apply the most recent (or a given) stash, keeping it for reuse.
@@ -3841,16 +5735,21 @@ Commands:
 
 ### `av stash apply`
 
+Edition: AV Lite
+
 ```text
 Usage: av stash apply [OPTIONS] [STASH_ID]
 
   Apply the most recent (or a given) stash, keeping it for reuse.
 
 Options:
-  --help  Show this message and exit.
+  --force  Overwrite changes that are in no commit (they are lost).
+  --help   Show this message and exit.
 ```
 
 ### `av stash drop`
+
+Edition: AV Lite
 
 ```text
 Usage: av stash drop [OPTIONS] [STASH_ID]
@@ -3863,6 +5762,8 @@ Options:
 
 ### `av stash list`
 
+Edition: AV Lite
+
 ```text
 Usage: av stash list [OPTIONS]
 
@@ -3874,16 +5775,21 @@ Options:
 
 ### `av stash pop`
 
+Edition: AV Lite
+
 ```text
 Usage: av stash pop [OPTIONS] [STASH_ID]
 
   Apply the most recent (or a given) stash, then delete it.
 
 Options:
-  --help  Show this message and exit.
+  --force  Overwrite changes that are in no commit (they are lost).
+  --help   Show this message and exit.
 ```
 
 ### `av stash push`
+
+Edition: AV Lite
 
 ```text
 Usage: av stash push [OPTIONS]
@@ -3891,11 +5797,29 @@ Usage: av stash push [OPTIONS]
   Shelve uncommitted changes (same as bare `av stash`).
 
 Options:
-  -m, --message TEXT  Optional label for this stash.
-  --help              Show this message and exit.
+  -m, --message TEXT       Optional label for this stash.
+  -u, --include-untracked  Also shelve untracked files.
+  --help                   Show this message and exit.
+```
+
+## `av stats`
+
+Edition: AV Lite
+
+```text
+Usage: av stats [OPTIONS]
+
+  Numbers measured from this repository.
+
+Options:
+  --savings         What storing each piece only once has saved here.
+  --hints [on|off]  Turn upgrade tips on or off (they never show in CI).
+  --help            Show this message and exit.
 ```
 
 ## `av status`
+
+Edition: AV Lite
 
 ```text
 Usage: av status [OPTIONS]
@@ -3906,7 +5830,118 @@ Options:
   --help  Show this message and exit.
 ```
 
+## `av storage`
+
+Edition: AV Main
+
+```text
+Usage: av storage [OPTIONS] COMMAND [ARGS]...
+
+  Your own bucket for this workspace's files (Enterprise).
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  cold        Move files no branch tip or tag needs to the bucket's cold class.
+  connect     Connect a bucket.
+  disconnect  Send new uploads to the registry's disk again; files in the bucket stay readable.
+  migrate     Move files, a batch at a time.
+  status      Where the files are.
+  test        Check the connected bucket again.
+```
+
+### `av storage cold`
+
+Edition: AV Main
+
+```text
+Usage: av storage cold [OPTIONS]
+
+  Move files no branch tip or tag needs to the bucket's cold class. Off by default.
+
+Options:
+  --after INTEGER RANGE  Days after which unneeded files go cold.  [1<=x<=3650]
+  --off
+  --help                 Show this message and exit.
+```
+
+### `av storage connect`
+
+Edition: AV Main
+
+```text
+Usage: av storage connect [OPTIONS] {s3|azure}
+
+  Connect a bucket. It is written to, read, listed and cleaned once before it is used.
+
+Options:
+  --bucket TEXT        s3: the bucket.
+  --region TEXT        s3: the region.
+  --endpoint-url TEXT  s3: for Google, Hetzner, MinIO and other S3-compatible services.
+  --container TEXT     azure: the container.
+  --prefix TEXT        A folder inside the bucket or container.
+  --help               Show this message and exit.
+```
+
+### `av storage disconnect`
+
+Edition: AV Main
+
+```text
+Usage: av storage disconnect [OPTIONS]
+
+  Send new uploads to the registry's disk again; files in the bucket stay readable.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av storage migrate`
+
+Edition: AV Main
+
+```text
+Usage: av storage migrate [OPTIONS]
+
+  Move files, a batch at a time. Stop it any time and run it again to go on.
+
+Options:
+  --to [bucket|local]    [default: bucket]
+  --keep-old             Do not remove the old copy after the new one was checked.
+  --batch INTEGER RANGE  [default: 50; 1<=x<=500]
+  --help                 Show this message and exit.
+```
+
+### `av storage status`
+
+Edition: AV Main
+
+```text
+Usage: av storage status [OPTIONS]
+
+  Where the files are.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av storage test`
+
+Edition: AV Main
+
+```text
+Usage: av storage test [OPTIONS]
+
+  Check the connected bucket again.
+
+Options:
+  --help  Show this message and exit.
+```
+
 ## `av strategy`
+
+Edition: AV Main
 
 ```text
 Usage: av strategy [OPTIONS] COMMAND [ARGS]...
@@ -3924,6 +5959,8 @@ Commands:
 
 ### `av strategy add`
 
+Edition: AV Main
+
 ```text
 Usage: av strategy add [OPTIONS] TECHNIQUE
 
@@ -3938,6 +5975,8 @@ Options:
 
 ### `av strategy search`
 
+Edition: AV Main
+
 ```text
 Usage: av strategy search [OPTIONS]
 
@@ -3951,6 +5990,8 @@ Options:
 
 ### `av strategy show`
 
+Edition: AV Main
+
 ```text
 Usage: av strategy show [OPTIONS] ENTRY_ID
 
@@ -3963,7 +6004,157 @@ Options:
   --help          Show this message and exit.
 ```
 
+## `av support`
+
+Edition: AV Main
+
+```text
+Usage: av support [OPTIONS] COMMAND [ARGS]...
+
+  Support tickets (paid plans).
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  grant   Let support read this workspace's content for HOURS.
+  revoke  End that permission at once.
+  status  Whether support may read your content right now.
+  ticket  Ask for help and read the answers.
+```
+
+### `av support grant`
+
+Edition: AV Main
+
+```text
+Usage: av support grant [OPTIONS] {1|24|72}
+
+  Let support read this workspace's content for HOURS.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av support revoke`
+
+Edition: AV Main
+
+```text
+Usage: av support revoke [OPTIONS]
+
+  End that permission at once.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av support status`
+
+Edition: AV Main
+
+```text
+Usage: av support status [OPTIONS]
+
+  Whether support may read your content right now.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av support ticket`
+
+Edition: AV Main
+
+```text
+Usage: av support ticket [OPTIONS] COMMAND [ARGS]...
+
+  Ask for help and read the answers.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  close   Close a ticket.
+  create  Open a ticket.
+  list    This workspace's tickets.
+  reply   Add a message.
+  show    One ticket with its messages.
+```
+
+#### `av support ticket close`
+
+Edition: AV Main
+
+```text
+Usage: av support ticket close [OPTIONS] TICKET_ID
+
+  Close a ticket.
+
+Options:
+  --help  Show this message and exit.
+```
+
+#### `av support ticket create`
+
+Edition: AV Main
+
+```text
+Usage: av support ticket create [OPTIONS]
+
+  Open a ticket.
+
+Options:
+  --subject TEXT      [required]
+  --body TEXT         What happened.  [required]
+  --attach DIRECTORY  A folder written by `av support-bundle`.
+  --yes               Send the attachment without asking.
+  --help              Show this message and exit.
+```
+
+#### `av support ticket list`
+
+Edition: AV Main
+
+```text
+Usage: av support ticket list [OPTIONS]
+
+  This workspace's tickets.
+
+Options:
+  --help  Show this message and exit.
+```
+
+#### `av support ticket reply`
+
+Edition: AV Main
+
+```text
+Usage: av support ticket reply [OPTIONS] TICKET_ID
+
+  Add a message.
+
+Options:
+  --body TEXT  [required]
+  --help       Show this message and exit.
+```
+
+#### `av support ticket show`
+
+Edition: AV Main
+
+```text
+Usage: av support ticket show [OPTIONS] TICKET_ID
+
+  One ticket with its messages.
+
+Options:
+  --help  Show this message and exit.
+```
+
 ## `av support-bundle`
+
+Edition: AV Main
 
 ```text
 Usage: av support-bundle [OPTIONS] [OUTPUT_DIR]
@@ -3977,6 +6168,8 @@ Options:
 ```
 
 ## `av sweep`
+
+Edition: AV Main
 
 ```text
 Usage: av sweep [OPTIONS] COMMAND [ARGS]...
@@ -3996,6 +6189,8 @@ Commands:
 
 ### `av sweep best`
 
+Edition: AV Main
+
 ```text
 Usage: av sweep best [OPTIONS] SWEEP_ID
 
@@ -4008,6 +6203,8 @@ Options:
 ```
 
 ### `av sweep create`
+
+Edition: AV Main
 
 ```text
 Usage: av sweep create [OPTIONS]
@@ -4026,6 +6223,8 @@ Options:
 
 ### `av sweep list`
 
+Edition: AV Main
+
 ```text
 Usage: av sweep list [OPTIONS]
 
@@ -4036,6 +6235,8 @@ Options:
 ```
 
 ### `av sweep run`
+
+Edition: AV Main
 
 ```text
 Usage: av sweep run [OPTIONS] SWEEP_ID
@@ -4055,6 +6256,8 @@ Options:
 
 ### `av sweep show`
 
+Edition: AV Main
+
 ```text
 Usage: av sweep show [OPTIONS] SWEEP_ID
 
@@ -4064,7 +6267,27 @@ Options:
   --help  Show this message and exit.
 ```
 
+## `av switch`
+
+Edition: AV Lite
+
+```text
+Usage: av switch [OPTIONS] [NAME]
+
+  Switch to the branch NAME, or create one with -c.
+
+Options:
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  -c, --create NEW            Create branch NEW and switch to it; NAME, if given, is where it
+                              starts.
+  -f, --force                 Discard uncommitted local changes instead of aborting.
+  --help                      Show this message and exit.
+```
+
 ## `av tag`
+
+Edition: AV Lite
 
 ```text
 Usage: av tag [OPTIONS] COMMAND [ARGS]...
@@ -4083,6 +6306,8 @@ Commands:
 
 ### `av tag create`
 
+Edition: AV Lite
+
 ```text
 Usage: av tag create [OPTIONS] NAME [REV]
 
@@ -4096,6 +6321,8 @@ Options:
 
 ### `av tag delete`
 
+Edition: AV Lite
+
 ```text
 Usage: av tag delete [OPTIONS] NAME
 
@@ -4106,6 +6333,8 @@ Options:
 ```
 
 ### `av tag list`
+
+Edition: AV Lite
 
 ```text
 Usage: av tag list [OPTIONS] [PATTERN]
@@ -4118,6 +6347,8 @@ Options:
 
 ### `av tag show`
 
+Edition: AV Lite
+
 ```text
 Usage: av tag show [OPTIONS] NAME
 
@@ -4128,6 +6359,8 @@ Options:
 ```
 
 ## `av task`
+
+Edition: AV Main
 
 ```text
 Usage: av task [OPTIONS] COMMAND [ARGS]...
@@ -4146,6 +6379,8 @@ Commands:
 
 ### `av task accept`
 
+Edition: AV Main
+
 ```text
 Usage: av task accept [OPTIONS] TASK_ID
 
@@ -4154,6 +6389,8 @@ Options:
 ```
 
 ### `av task list`
+
+Edition: AV Main
 
 ```text
 Usage: av task list [OPTIONS]
@@ -4166,6 +6403,8 @@ Options:
 
 ### `av task propose`
 
+Edition: AV Main
+
 ```text
 Usage: av task propose [OPTIONS] TITLE
 
@@ -4177,6 +6416,8 @@ Options:
 
 ### `av task reject`
 
+Edition: AV Main
+
 ```text
 Usage: av task reject [OPTIONS] TASK_ID
 
@@ -4185,6 +6426,8 @@ Options:
 ```
 
 ## `av tenant`
+
+Edition: AV Main
 
 ```text
 Usage: av tenant [OPTIONS] COMMAND [ARGS]...
@@ -4206,6 +6449,8 @@ Commands:
 
 ### `av tenant create`
 
+Edition: AV Main
+
 ```text
 Usage: av tenant create [OPTIONS] SLUG NAME
 
@@ -4216,6 +6461,8 @@ Options:
 ```
 
 ### `av tenant entitlements`
+
+Edition: AV Main
 
 ```text
 Usage: av tenant entitlements [OPTIONS] COMMAND [ARGS]...
@@ -4232,6 +6479,8 @@ Commands:
 
 #### `av tenant entitlements set`
 
+Edition: AV Main
+
 ```text
 Usage: av tenant entitlements set [OPTIONS] TENANT_REF
 
@@ -4247,6 +6496,8 @@ Options:
 
 #### `av tenant entitlements show`
 
+Edition: AV Main
+
 ```text
 Usage: av tenant entitlements show [OPTIONS] TENANT_REF
 
@@ -4257,6 +6508,8 @@ Options:
 ```
 
 ### `av tenant list`
+
+Edition: AV Main
 
 ```text
 Usage: av tenant list [OPTIONS]
@@ -4270,6 +6523,8 @@ Options:
 
 ### `av tenant resume`
 
+Edition: AV Main
+
 ```text
 Usage: av tenant resume [OPTIONS] TENANT_REF
 
@@ -4280,6 +6535,8 @@ Options:
 ```
 
 ### `av tenant show`
+
+Edition: AV Main
 
 ```text
 Usage: av tenant show [OPTIONS] [TENANT_REF]
@@ -4292,6 +6549,8 @@ Options:
 
 ### `av tenant suspend`
 
+Edition: AV Main
+
 ```text
 Usage: av tenant suspend [OPTIONS] TENANT_REF
 
@@ -4302,6 +6561,8 @@ Options:
 ```
 
 ### `av tenant update`
+
+Edition: AV Main
 
 ```text
 Usage: av tenant update [OPTIONS] TENANT_REF
@@ -4315,6 +6576,8 @@ Options:
 ```
 
 ## `av test`
+
+Edition: AV Main
 
 ```text
 Usage: av test [OPTIONS] [PATHS]...
@@ -4360,6 +6623,8 @@ Options:
 
 ## `av token`
 
+Edition: AV Main
+
 ```text
 Usage: av token [OPTIONS] COMMAND [ARGS]...
 
@@ -4375,6 +6640,8 @@ Commands:
 ```
 
 ### `av token create`
+
+Edition: AV Main
 
 ```text
 Usage: av token create [OPTIONS] NAME
@@ -4396,6 +6663,8 @@ Options:
 
 ### `av token list`
 
+Edition: AV Main
+
 ```text
 Usage: av token list [OPTIONS]
 
@@ -4406,6 +6675,8 @@ Options:
 ```
 
 ### `av token revoke`
+
+Edition: AV Main
 
 ```text
 Usage: av token revoke [OPTIONS] TOKEN_ID
@@ -4420,6 +6691,8 @@ Options:
 
 ## `av tools`
 
+Edition: AV Main
+
 ```text
 Usage: av tools [OPTIONS] COMMAND [ARGS]...
 
@@ -4433,6 +6706,8 @@ Commands:
 ```
 
 ### `av tools manifest`
+
+Edition: AV Main
 
 ```text
 Usage: av tools manifest [OPTIONS] COMMAND [ARGS]...
@@ -4450,6 +6725,8 @@ Commands:
 
 #### `av tools manifest set`
 
+Edition: AV Main
+
 ```text
 Usage: av tools manifest set [OPTIONS] IMPROVER_ID
 
@@ -4464,6 +6741,8 @@ Options:
 
 #### `av tools manifest show`
 
+Edition: AV Main
+
 ```text
 Usage: av tools manifest show [OPTIONS] IMPROVER_ID
 
@@ -4472,6 +6751,8 @@ Options:
 ```
 
 #### `av tools manifest verify`
+
+Edition: AV Main
 
 ```text
 Usage: av tools manifest verify [OPTIONS] IMPROVER_ID COMMAND...
@@ -4486,7 +6767,112 @@ Options:
   --help                   Show this message and exit.
 ```
 
+## `av trash`
+
+Edition: AV Main
+
+```text
+Usage: av trash [OPTIONS] COMMAND [ARGS]...
+
+  Deleted projects and branches.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  empty    Purge everything in the trash now.
+  list     What can still be restored.
+  restore  Bring a deleted project or branch back.
+```
+
+### `av trash empty`
+
+Edition: AV Main
+
+```text
+Usage: av trash empty [OPTIONS]
+
+  Purge everything in the trash now. This cannot be undone.
+
+Options:
+  --yes   Do not ask.
+  --help  Show this message and exit.
+```
+
+### `av trash list`
+
+Edition: AV Main
+
+```text
+Usage: av trash list [OPTIONS]
+
+  What can still be restored.
+
+Options:
+  --help  Show this message and exit.
+```
+
+### `av trash restore`
+
+Edition: AV Main
+
+```text
+Usage: av trash restore [OPTIONS] TRASH_ID
+
+  Bring a deleted project or branch back.
+
+Options:
+  --help  Show this message and exit.
+```
+
+## `av trial`
+
+Edition: AV Lite
+
+```text
+Usage: av trial [OPTIONS] COMMAND [ARGS]...
+
+  The free Team trial.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  start   Start the trial for the account's workspace.
+  status  Days left and whether the workspace can still write.
+```
+
+### `av trial start`
+
+Edition: AV Lite
+
+```text
+Usage: av trial start [OPTIONS]
+
+  Start the trial for the account's workspace.
+
+Options:
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
+### `av trial status`
+
+Edition: AV Lite
+
+```text
+Usage: av trial status [OPTIONS]
+
+  Days left and whether the workspace can still write.
+
+Options:
+  --account TEXT  The account (default: the active one).
+  --help          Show this message and exit.
+```
+
 ## `av units`
+
+Edition: AV Main
 
 ```text
 Usage: av units [OPTIONS] COMMAND [ARGS]...
@@ -4502,6 +6888,8 @@ Commands:
 ```
 
 ### `av units check`
+
+Edition: AV Main
 
 ```text
 Usage: av units check [OPTIONS]
@@ -4519,6 +6907,8 @@ Options:
 
 ### `av units convert`
 
+Edition: AV Main
+
 ```text
 Usage: av units convert [OPTIONS] VALUE SRC DST
 
@@ -4529,6 +6919,8 @@ Options:
 ```
 
 ## `av unstage`
+
+Edition: AV Lite
 
 ```text
 Usage: av unstage [OPTIONS] [PATHS]...
@@ -4544,6 +6936,8 @@ Options:
 ```
 
 ## `av update`
+
+Edition: AV Lite
 
 ```text
 Usage: av update [OPTIONS]
@@ -4561,7 +6955,55 @@ Options:
   --help                 Show this message and exit.
 ```
 
+## `av upgrade`
+
+Edition: AV Lite
+
+```text
+Usage: av upgrade [OPTIONS] COMMAND [ARGS]...
+
+  Check or apply the step from AV Lite to AV Main. History, branches, tags and project identity stay
+  as they are.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  apply  Install AV Main if needed and record the repository format.
+  check  Report the edition, the repository format and which of its data needs AV Main.
+```
+
+### `av upgrade apply`
+
+Edition: AV Lite
+
+```text
+Usage: av upgrade apply [OPTIONS]
+
+  Install AV Main if needed and record the repository format. Never rewrites commits, objects or
+  refs.
+
+Options:
+  --yes   Install AV Main without asking.
+  --help  Show this message and exit.
+```
+
+### `av upgrade check`
+
+Edition: AV Lite
+
+```text
+Usage: av upgrade check [OPTIONS]
+
+  Report the edition, the repository format and which of its data needs AV Main. Changes nothing.
+
+Options:
+  --help  Show this message and exit.
+```
+
 ## `av user`
+
+Edition: AV Main
 
 ```text
 Usage: av user [OPTIONS] COMMAND [ARGS]...
@@ -4581,6 +7023,8 @@ Commands:
 
 ### `av user create`
 
+Edition: AV Main
+
 ```text
 Usage: av user create [OPTIONS] USERNAME
 
@@ -4594,6 +7038,8 @@ Options:
 
 ### `av user delete`
 
+Edition: AV Main
+
 ```text
 Usage: av user delete [OPTIONS] USER_ID
 
@@ -4604,6 +7050,8 @@ Options:
 ```
 
 ### `av user list`
+
+Edition: AV Main
 
 ```text
 Usage: av user list [OPTIONS]
@@ -4616,6 +7064,8 @@ Options:
 
 ### `av user show`
 
+Edition: AV Main
+
 ```text
 Usage: av user show [OPTIONS] USER_ID
 
@@ -4627,6 +7077,8 @@ Options:
 
 ### `av user suspend`
 
+Edition: AV Main
+
 ```text
 Usage: av user suspend [OPTIONS] USER_ID
 
@@ -4637,6 +7089,8 @@ Options:
 ```
 
 ## `av verify`
+
+Edition: AV Lite
 
 ```text
 Usage: av verify [OPTIONS] COMMIT_HASH
@@ -4654,6 +7108,8 @@ Options:
 
 ## `av watch`
 
+Edition: AV Main
+
 ```text
 Usage: av watch [OPTIONS]
 
@@ -4665,15 +7121,19 @@ Usage: av watch [OPTIONS]
   `av push`.
 
 Options:
-  --glob TEXT            fnmatch pattern (relative paths) to watch.  [default: *.ckpt]
-  --interval FLOAT       Scan interval seconds.  [default: 10.0]
-  --debounce FLOAT       A file must be stable for this many seconds before committing.  [default:
-                         5.0]
-  --max-commits INTEGER  Stop after N commits (0 = run until Ctrl+C).
-  --help                 Show this message and exit.
+  --compress / --no-compress  Compress large objects this command stores or sends (default:
+                              AV_COMPRESS, then `av config --compression`, then off).
+  --glob TEXT                 fnmatch pattern (relative paths) to watch.  [default: *.ckpt]
+  --interval FLOAT            Scan interval seconds.  [default: 10.0]
+  --debounce FLOAT            A file must be stable for this many seconds before committing.
+                              [default: 5.0]
+  --max-commits INTEGER       Stop after N commits (0 = run until Ctrl+C).
+  --help                      Show this message and exit.
 ```
 
 ## `av webhooks`
+
+Edition: AV Main
 
 ```text
 Usage: av webhooks [OPTIONS] COMMAND [ARGS]...
@@ -4697,6 +7157,8 @@ Commands:
 
 ### `av webhooks add`
 
+Edition: AV Main
+
 ```text
 Usage: av webhooks add [OPTIONS] URL
 
@@ -4710,6 +7172,8 @@ Options:
 ```
 
 ### `av webhooks deliveries`
+
+Edition: AV Main
 
 ```text
 Usage: av webhooks deliveries [OPTIONS]
@@ -4729,6 +7193,8 @@ Options:
 
 ### `av webhooks enable`
 
+Edition: AV Main
+
 ```text
 Usage: av webhooks enable [OPTIONS] WEBHOOK_ID
 
@@ -4740,6 +7206,8 @@ Options:
 
 ### `av webhooks list`
 
+Edition: AV Main
+
 ```text
 Usage: av webhooks list [OPTIONS]
 
@@ -4750,6 +7218,8 @@ Options:
 ```
 
 ### `av webhooks purge`
+
+Edition: AV Main
 
 ```text
 Usage: av webhooks purge [OPTIONS]
@@ -4765,6 +7235,8 @@ Options:
 
 ### `av webhooks remove`
 
+Edition: AV Main
+
 ```text
 Usage: av webhooks remove [OPTIONS] WEBHOOK_ID
 
@@ -4775,6 +7247,8 @@ Options:
 ```
 
 ### `av webhooks replay`
+
+Edition: AV Main
 
 ```text
 Usage: av webhooks replay [OPTIONS] DELIVERY_ID
@@ -4787,6 +7261,8 @@ Options:
 
 ### `av webhooks show`
 
+Edition: AV Main
+
 ```text
 Usage: av webhooks show [OPTIONS] WEBHOOK_ID
 
@@ -4798,6 +7274,8 @@ Options:
 
 ### `av webhooks test`
 
+Edition: AV Main
+
 ```text
 Usage: av webhooks test [OPTIONS] WEBHOOK_ID
 
@@ -4808,6 +7286,8 @@ Options:
 ```
 
 ## `av webui`
+
+Edition: AV Main
 
 ```text
 Usage: av webui [OPTIONS]
@@ -4829,6 +7309,8 @@ Options:
 ```
 
 ## `av whoami`
+
+Edition: AV Lite
 
 ```text
 Usage: av whoami [OPTIONS]

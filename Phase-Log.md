@@ -2,6 +2,181 @@
 
 One section per release, newest first.
 
+## v1.14.0 — 2026-12-19 · Phase 85
+
+AV Lite, a local-first edition on the same engine and repository format, plus native commit, clone, pull and fetch.
+
+### Added
+
+- **Vault-first app.** One sidebar and search across every screen of the web UI and desktop app, with new Vaults, Models & Checkpoints and Lineage screens. Old links keep working.
+- **Benchmark reports in the app.** Metrics & Benchmarks opens the file `av benchmark --save-json` writes and marks what got worse against an earlier one.
+- **A menu on phones.** Below 760px the website's links fold behind a button instead of disappearing.
+- **Stash, undo, clone, runs, promotion and reviews in the app.** The common commands have screens of their own instead of only generic forms, and repair shows a dry run first.
+- **The Git habits participants reached for.** `av switch`, `av checkout -b`, `av commit -a`, `av push origin`, `av restore FILE` without `--source`, `av stash -u`, and `av config --author`.
+- **Conflict markers on request.** `av merge --markers` writes both versions into conflicting text files with a three-way line merge; a conflicting merge without it still changes nothing.
+- **Native `av push`.** Queued commits are sent by the launcher without starting Python; any answer other than success hands over to Python.
+- **AV Lite.** `pip install aether-vault-lite` installs local versioning and a remote client with no server, account or background service; `pip install aether-vault` adds AV Main. `av edition --set lite|main|auto`, `av capabilities` and `av upgrade check/apply` move between them without converting anything.
+- **Local integrity and housekeeping.** `av fsck` and `av gc --local`.
+- **Merge conflicts can be resolved** with `av merge --resolve PATH --ours|--theirs`, `--continue` and `--abort`.
+- **Artifact comparison in `av diff`.** `av diff [[A] B] [-- PATHS]` shows per-tensor changes, reused chunks and stored bytes.
+- **Resumable, verified transfers.** Downloads continue from a `.part` file, and pulled commits are checked against their hashes (migration 0025).
+- **Native commit, clone, pull and fetch.** The launcher does the ordinary case in C++ with the OS TLS library and hands anything else to Python; `AV_NO_NATIVE_NET=1` turns it off.
+- **Commit journal.** A commit is durable after one fsync instead of three or four.
+- **Lite desktop workflow and website.** A Repository screen covers the local workflow, and the website has an AV Lite page and three install options.
+- **`av restore --force`** (and `force=True` in the SDK, a checkbox in the desktop app).
+- **Native `status` without a daemon** (AV Lite, or the daemon turned off): about 30 ms for 1,000 files instead of 130 ms.
+- **`av diff --working`** compares your files as they are now with the last commit, added or not.
+- **`av benchmark --lite`** measures AV Lite's footprint, speed and memory against budgets in `benchmarks/lite_budgets.json`.
+- **SDK.** `Repo` gained init, restore, checkout, branches, verify, local GC and compare.
+
+### Changed
+
+- **A calmer top bar and homepage.** The connection is a dot that opens to the address; the homepage merges two card sections, drops two repeated features and replaces the license figure.
+- **The app starts on Overview** in AV Lite too, and success, warning and error are green, amber and red again.
+- **Merge and pull keep unrelated edits.** Only a staged change, or an edit to a file the merge changes, is in the way.
+- **Stash keeps deletions**, and `av rm --cached` refuses to drop an added version that the file no longer holds.
+- **The website address is GitHub Pages** until a domain is bought.
+- **A roomier homepage** with screens of the real desktop app, one terminal window style with highlighting and copy buttons, and small hover, press and reveal effects; reduced-motion settings turn the movement off.
+- **The web and desktop app look like the website:** black, white and orange, the same fonts and buttons, and tidier Repository and Commands screens.
+- **A new logo** replaces the old one on the website, docs, app, installers and README, with its wordmark and exact colours.
+- **The slogan sits under the website's wordmark**, and a banner for the repository's social preview is in `development/brand/`.
+- **Shorter AV Lite page.** Its questions are in the main FAQ and installing is left to the homepage; the navigation says Home instead of the unclickable Products label and AV Main, and no homepage card grid ends in empty boxes.
+- **Two packages.** Upgrading from 1.13 or older needs `pip uninstall -y aether-vault` first; if the install is already broken, `pip install --force-reinstall --no-deps aether-vault-lite` repairs it.
+- **No token over plain http** to another machine unless the remote is set with `--allow-insecure-auth`.
+- **Exit codes** 25 `format_unsupported`, 26 `integrity_failed`, 27 `edition_required`.
+- **Benchmark gate** compares base and candidate on the same runner instead of a stored baseline from another one.
+
+### Fixed
+
+- **Creating a repository from the app** failed in AV Main, because `av init` in JSON mode needs `--mode` and `--no-repl` too.
+- **The header follows the current vault** after creating, cloning, switching or changing branch, without a reload.
+- **The website never pairs a new page with an old stylesheet**, which showed the menu button as a white box.
+- **A click on the background closes the app's search window.**
+- **The changelog page fits a phone** instead of scrolling sideways.
+- **Native commits are in the action log** again, and `.av/config`, which can hold the registry token, is readable by its owner only.
+- **The layer drift chart** no longer cuts off its "unchanged" label.
+- **A new logo shows up at once:** icon addresses carry its fingerprint, so browsers drop their saved copy.
+- **A resumed `av test --lowmem`** no longer writes partial test counts into the READMEs.
+- **The app ships its fonts** instead of asking Google for them, which its own content security policy blocked.
+- **Faster cold start:** `av` no longer imports modules most commands never use, and a multi-file `add` needs neither `logging` nor `concurrent.futures`.
+- **`av init` no longer crashes** when the terminal claims to be interactive but has no console to draw a prompt on.
+- **Three more ways to lose uncommitted text are closed**: `merge`/`pull` no longer replace untracked files, `rm` needs `--force` for content in no commit, and `stash` keeps edits made after `add` (`status` now lists such a file as staged and modified).
+- **A conflicting merge keeps your edits**: `--resolve`/`--continue`/`--abort` need `--force` to overwrite text in no commit, `av add` resolves a file by hand, `status` shows the merge and `stash` waits for it.
+- **A version that was added and then edited again** survives `stash pop` and `rm`; `commit` and `checkout` wait for an open merge.
+- **`stash pop` no longer replaces a file changed since the stash** without `--force`.
+- **A touched or copied file** (`touch`, `cp -r`) no longer reads as modified; a same-size file is compared by content once.
+- **A file and a folder trading places** no longer leaves a half-switched tree; blockers are named before anything changes.
+- **A repository from someone else** could write outside its folder (journal, linked `.part`) or run a planted `pip.py`; all three are closed.
+- **`av stash pop` / `apply` no longer overwrite uncommitted changes** without `--force`.
+- **`av restore` no longer overwrites uncommitted changes**; content that is in no commit needs `--force`.
+- **Clearer first use**: `av clone` refuses folders and, in AV Lite, needs `--remote-url`; `diff` names the commits; `log` shows metric values; `show` lists files; new staged files read `staged:`.
+- **Website**: the Docker Hub pull command named a repository that does not exist, and the example used `--metrics`.
+- **`av status` lists files in a stable order**; untracked files changed order between runs.
+- **Large safetensors files stage about 20% faster**; the whole-file hash runs beside the per-layer work.
+- **`av diff REF` ignored the reference**; it now compares REF with its parent.
+- **The Windows launcher dropped quotes** from arguments it handed to Python.
+- **A rejected token no longer crashes `av tag`**; the tag stays queued.
+
+## v1.13.0 — 2026-12-19 · Phase 84
+
+Hardening close-out: the 14 code-scanning alerts, object compression, live SAML/SCIM and Kubernetes tests, and the Phase 83 leftovers.
+
+### Added
+
+- **Object compression, optional and off by default.** Zstd with byte grouping (about 1.4x on bf16 weights, nothing on random data) for objects of 1 MiB or more; ids, commits and dedup are unchanged. Turn it on with `av config --compression on`, `--compress` on `init`, `clone`, `commit`, `push`, `pull`, `fetch`, `checkout`, `merge` and `watch`, or `AV_COMPRESS=1`; `av gc --compress/--decompress` converts a repo.
+- **Compressed transfers and registry storage.** A compressing client uploads and downloads the `avz1` form; `AV_SERVER_COMPRESS=1` also stores it compressed on the registry's disk.
+- **Live tests against real systems.** Keycloak SAML (login, replay, tamper, RelayState, logout), SCIM 2.0 over a real server process, and a `network: none` sandbox pod on kind + Calico (`sandbox-k8s-live`).
+- **IdP-initiated SAML single logout.** A LogoutRequest signed by the provider ends its user's sessions without a credential; signature, destination, age and replay are all checked.
+- **A formal spec and fuzz targets for path safety** (`PathSafe.lean`, `tree_validate`, `read_object`, `objcodec_decode`).
+- **Branch hygiene.** PR branches are deleted after merge; `master` requires a PR, checks and linear history for administrators too.
+
+### Changed
+
+- **Faster `init` and fetch.** `rich` loads only when something draws with it and the `init` banner appears only in a terminal, which makes `init` about 20 ms faster; a download is now hashed while the next block arrives.
+- **Daemon journal without `fsync`.** It only guards against the daemon process dying, so a commit through the daemon forces four files to disk instead of five.
+- **SSO redirects come from fixed data.** The web UI route is picked from a table, the device verify link from the stored record, the mail template from a listed set, and failed object moves report fixed reasons instead of exception text.
+- **Supply chain.** `cryptography>=49`, the `semver` lock, container images pinned by digest with Dependabot entries, and the Pages badge job no longer runs repository code after a cache restore.
+- **Benchmark capture.** Recaptured locally on Linux with compression off: `commit`, `clone + pull` and both whole-checkpoint fetches stay BAD, and `init` is BAD on the CI runner though OK locally. The Python-API fetch spends its 37 ms receiving, writing and verifying 20 MB, so it is left as is.
+- **Benchmarks.** The regression gate is its own job so a failing gate still opens the capture PR; `av init` and `av clone` write the config once.
+- **Web UI.** Browser-only values (registry address, desktop shell) are read after mount, which removes the hydration error, and the screens show a hint instead of links that bounce before the first connection.
+
+### Fixed
+
+- **SAML single logout did not end the session** until the principal cache expired; it now evicts it on every replica, and only a token with `user:write` may call it.
+- **SCIM `DELETE` answered 204 with a body**, which real HTTP clients reject.
+- **Two order-dependent test failures** (a reloaded server module split its storage from its routers) and a flaky rate-limit test (now a frozen clock).
+- **The Kubernetes HA drill wrote without a token**, so every write got 401 once the chart required authentication; it now creates a throwaway token for the run.
+
+## v1.12.0 — 2026-12-18 · Phase 83
+
+Audit release: the 20 findings of the December review are fixed, with fail-closed security defaults.
+
+### Added
+
+- **One path rule for every checkout.** `pathsafe` validates a remote tree before the first write (traversal, absolute, drive, device names, links) and the registry refuses the same paths at push.
+- **Single-use browser sign-in.** `av webui` and SSO open `#handoff=<code>`; the page trades it for an in-memory session and an HttpOnly refresh cookie, and the web UI sends a CSP.
+- **Sandbox isolation you can see.** Results carry `isolation`; Docker runs unprivileged, Kubernetes applies a per-job deny-all NetworkPolicy and `AV_SANDBOX_ALLOWED_ROOTS`; `replay-actions --execute` needs a trusted signature and a non-local driver.
+- **Hosted IdP tests.** Okta and Entra checks run when their secrets exist; the Keycloak drill covers an outage, a wrong issuer and a rejected secret.
+- **A decision record for licensing** (`LICENSING.md`) and a benchmark PR job (`bench/update-*`, never merged by CI).
+
+### Changed
+
+- **The registry verifies what it is sent.** It recomputes the commit hash, bounds paths, depth, pieces and body size, builds the Merkle tree without recursion, and answers 409 `commit_conflict` for a different commit under a known hash.
+- **CAS objects are addressed by their stored bytes** (signature included) and reads verify the id; restores stream every piece through sha256 into a temp file and rename only when the whole file matches.
+- **Safer defaults.** `--driver` is required, the Helm chart defaults to one replica with required auth, tenancy enforcement refuses shared storage or a superuser role, and the image runs as uid 10001.
+
+### Fixed
+
+- **An unreachable or misconfigured IdP no longer crashes the login** (502 and 401 instead of an unhandled error).
+- **The local sandbox driver validated its job id only after running the command.**
+
+## v1.11.2 — 2026-12-18 · Phase 82
+
+Release fix: the macOS desktop app of 1.11.1 was never built.
+
+### Fixed
+
+- **The macOS desktop build runs again.** GitHub retired the `macos-14` runner image, so the job was cancelled before its first step; it now uses `macos-latest`.
+
+## v1.11.1 — 2026-12-18 · Phase 82
+
+Release fixes: the engine image and the desktop app of 1.11.0 never got published.
+
+### Fixed
+
+- **The engine image is published again.** A nested expression in the Docker Hub tag made the build fail; the rollback drill now compares against the nearest older release that has an image.
+- **The desktop app builds without the signing key too.** A missing updater key skips the update payloads with a warning instead of failing the release.
+- **The macOS launcher check has enough time** (30 minutes, each test step limited separately).
+
+## v1.11.0 — 2026-12-17 · Phase 82
+
+Accounts, plans, billing (switched off), an owner and admin side, teamwork features and the whole CLI in the desktop app.
+
+### Added
+
+- **Accounts**: several per computer with a 4-digit PIN, email or GitHub/Google sign-in, two-step codes, a free three-person Cooperation on your own server; new exit codes 23 (`plan_required`) and 24 (`account_locked`).
+- **Plans and billing**: six plans from one catalog, a 14-day Team trial, Stripe and Paddle behind one interface, license keys, storage quotas and usage, `av owner price` to change every price, `av owner launch-check` before live keys are accepted.
+- **Owner, admin and support**: an admin key written to the Desktop, admin and developer roles, support tickets with time-limited content access, an admin dashboard.
+- **Plan features**: trash, comments and feed, alerts, company rules, a signed compliance pack, `av ask`, own S3 or Azure storage with cold storage, public model pages, savings and referral, academic and startup programs.
+- **Desktop and web**: account, admin, device and command screens with forms for every command, an account switcher and a command palette.
+- **Cloud package** (`deploy/cloud/`), not hosted: HTTPS through Caddy, nightly encrypted backups and a restore test.
+- **Website**: pricing page with a calculator, waitlist, open-problem filters and legal drafts.
+
+### Changed
+
+- **`status` and `add .` without changes** are answered by the native launcher from a stat record, about twice as fast as before; any change goes to Python.
+- **Licensing**: PolyForm Noncommercial plus a draft exception for companies of up to three people and a draft commercial license; CI fails on a GPL or AGPL package in what is shipped.
+
+### Fixed
+
+- **SAML sign-in works in the Docker image.** A library it needs to read the response was missing.
+- **The price calculator shows storage costs.** An empty limit no longer hides them, Pro no longer shows only an error, and the total is broken down.
+- **The cloud waitlist can be reached.** Links in the website's header, footer and teams section and on the web UI's account page.
+- **Batch download works without the database again.** A missing object made the request fail instead of being left out.
+- **Security**: tenant routes are platform-only, a grant cannot exceed the granter's rights, readers cannot push, project roles apply to their project only, webhook and OIDC addresses cannot reach internal hosts, objects are cached privately, the ref route checks tenancy, the last admin is protected and audit pruning keeps the chain verifiable.
+- **Tests can no longer add trusted license keys**: the suite works on a copy of the shipped key list.
+- **Code scanning**: stored provider ids in sign-in cookies, one plain containment check for storage paths, keyed hashing of cached client tokens, owner-only backup files and an allow-listed download address on the website.
+
 ## v1.10.0 — 2026-12-15 · Phase 81
 
 One Docker image, a desktop app, the aether-vault.app site and a security and agent-loop pass.
@@ -9,6 +184,7 @@ One Docker image, a desktop app, the aether-vault.app site and a security and ag
 ### Added
 
 - **Desktop app**: the web UI as a Tauri app for Windows, macOS and Linux that connects to any registry and updates itself from GitHub Releases; run, improver and connect pages work in the static export.
+- **Backend control**: the desktop app starts the local backend at launch when it is not running; `av backend start|stop|status|autostart on|off` and the app's Backend menu turn that off or on.
 - **Website and wiki**: aether-vault.app (landing page, changelog, problems) and a GitHub wiki are generated from the repo on every release (`scripts/build_site.py`, `scripts/build_wiki.py`).
 - **`av docs sync`**: refreshes every computed number, the CLI reference and the benchmark tables in one command; `--check` fails when something is stale.
 - **Agent control plane**: idempotent daemon commits (`intent_id`), an automatic action log with `av replay-actions`, `av lessons search`, budget auto-stop and `av incident rollback --all`.

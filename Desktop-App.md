@@ -4,6 +4,10 @@ A [Tauri 2](https://tauri.app) shell around the web UI. There is no bundled serv
 the registry URL (and an optional token), tests `/api/health`, saves the choice and opens the dashboard. It checks
 GitHub Releases for updates at start-up and from **Help > Check for updates**.
 
+At start-up it also starts the local backend (the Docker stack) when `localhost:8000` is not answering. Turn that off or
+on, or start/stop the backend by hand, from the **Backend** menu, or from a terminal with `av backend autostart on|off`,
+`av backend start` and `av backend stop`. Both share `~/.aether-vault/desktop.json`. Using a remote registry? Switch auto-start off.
+
 ```
 desktop/
   package.json        scripts: build:web (static export of ../webui), tauri
@@ -18,7 +22,7 @@ Needs Node 22 and Rust (plus WebView2 on Windows, `libwebkit2gtk-4.1-dev` on Lin
 ```bash
 npm ci --prefix ../webui && npm ci
 export TAURI_SIGNING_PRIVATE_KEY="$PWD/.updater.key" TAURI_SIGNING_PRIVATE_KEY_PASSWORD=""
-npx tauri build            # runs the web UI's static export first (AV_STATIC_EXPORT=1)
+npx tauri build            # runs the web UI's static export first (`npm run build:static` in webui/)
 ```
 
 Installers land in `src-tauri/target/release/bundle/`.
@@ -35,3 +39,13 @@ the private key is the `TAURI_SIGNING_PRIVATE_KEY` repository secret (and `TAURI
 
 The installers are not signed with a Windows or Apple certificate. On Windows, SmartScreen shows "unknown publisher":
 choose **More info > Run anyway**. On macOS, right-click the app and choose **Open** the first time.
+
+## Accounts and the command bridge (v1.11.0)
+
+`src-tauri/src/accounts.rs` reads and writes the same encrypted account store as the CLI (shared vectors in `tests/desktop_vectors.json`),
+`device.rs` computes the device hashes and `bridge.rs` runs `av --output json` with an argument list, only for commands in the manifest.
+
+## AV Lite mode
+
+At start the app asks `av edition`. In AV Lite it opens the Overview, starts no containers and lists only
+Lite commands. It does not bundle `av`: install `aether-vault-lite` or `aether-vault` with pip.

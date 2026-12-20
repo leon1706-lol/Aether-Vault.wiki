@@ -2,10 +2,13 @@
 
 Version control for ML artifacts: content-addressed storage for model checkpoints, datasets and training runs, built for autonomous training loops. Works offline, queues pushes, speaks JSON.
 
-**Current release: v1.10.0** · [Site](https://aether-vault.app) · [Documentation](https://aether-vault.app/docs/) · [Changelog](https://aether-vault.app/changelog.html) · [Repository](https://github.com/leon1706-lol/Aether-Vault)
+**Current release: v1.14.0** · [Site](https://leon1706-lol.github.io/Aether-Vault) · [Documentation](https://leon1706-lol.github.io/Aether-Vault/docs/) · [Changelog](https://leon1706-lol.github.io/Aether-Vault/changelog.html) · [Repository](https://github.com/leon1706-lol/Aether-Vault)
+
+New: [AV Lite](AV-Lite), local-first, no server.
 
 ## Pages
 
+- [AV Lite](AV-Lite)
 - [Installation](Installation)
 - [Quickstart](Quickstart)
 - [CLI overview](CLI-Overview)

@@ -1,6 +1,7 @@
 **Aether-Vault**
 
 - [Home](Home)
+- [AV Lite](AV-Lite)
 - [Installation](Installation)
 - [Quickstart](Quickstart)
 - [CLI Overview](CLI-Overview)
